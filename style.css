@@ -1,0 +1,81 @@
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    padding:0;
+    text-align:center;
+}
+
+#pagination {
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    justify-content:center;
+}
+
+#page {
+    text-align:center;
+    padding:1rem 0;
+    margin:0 1rem;
+}
+
+#page:invalid {
+    border:2px solid red;
+}
+
+#page:valid {
+    border:2px solid green;
+}
+
+#pagination button {
+    padding:0 1rem;
+    font-size:1rem;
+}
+
+#table {
+    border:1px solid black;
+    border-collapse:collapse;
+    padding:1rem;
+    margin:1rem auto;
+}
+
+#table tr {
+    text-align:center;
+    padding:1rem;
+}
+
+#table th {
+    text-align:center;
+    padding:1rem;
+    background-color:#f1f1f1;
+}
+
+#table td {
+    text-align:center;
+    padding:1rem;
+}
+
+#filter {
+    display:none;
+    margin:1rem auto;
+    border:1px solid black;
+    width:70%;
+    /*padding:1rem;*/
+    position:relative;
+}
+
+#filter div {
+    margin:1rem 0;
+}
+
+#closebutton {
+    font-size:2rem;
+    position:absolute;
+    right:0;
+}
+
+#page_limit {
+    margin:1rem 0;
+}
