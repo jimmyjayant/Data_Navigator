@@ -65,6 +65,11 @@ page.addEventListener("change", function() {
     }
     else
     {
+        if(Number(page.value) > Number(max.innerHTML))
+        {
+            page.value = Number(max.innerHTML);
+            alert('Page number cannot be more than ' + max.innerHTML);
+        }
         getdata(0, page.value);
     }
     //getdata(0, page.value, "");
@@ -88,7 +93,7 @@ function getdata(isSearchActive = 0, pageNumber = 1, SearchData = "")
     }
 
     xhttp.onload = function() {
-        console.log(this.responseText);
+        //console.log(this.responseText);
         var responseData = JSON.parse(this.responseText);
         if(responseData.totalrows && responseData.totalrows != '0')
         {
@@ -245,4 +250,43 @@ function searchData()
         getdata(1,1,SearchData);
         isSearchActive = 1;
     }
+}
+
+function resetData()
+{
+    let serialNumber = document.getElementById("serial_number");
+    serialNumber.value = "";
+
+    let employeeNumber = document.getElementById("employee_number");
+    employeeNumber.value = "";
+
+    let salary = document.getElementById("salary");
+    salary.value = "";
+
+    let from_date = document.getElementById("from_date");
+    from_date.value = "";
+
+    let to_date = document.getElementById("to_date");
+    to_date.value = "";
+
+    let serial_number_operator = document.getElementById("serial_num_op");
+    serial_number_operator.value = "equal";
+
+    let employee_number_operator = document.getElementById("emp_num_op");
+    employee_number_operator.value = "equal";
+
+    let salary_operator = document.getElementById("sal_op");
+    salary_operator.value = "equal";
+
+    let fromdate_operator = document.getElementById("fromdate_op");
+    fromdate_operator.value = "equal";
+
+    let todate_operator = document.getElementById("todate_op");
+    todate_operator.value = "equal";
+
+    let order = document.querySelectorAll('input[name="order"]')[0];
+    order.checked = true;
+
+    let orderby = document.getElementById("order_by");
+    orderby.value = "employee number";
 }
