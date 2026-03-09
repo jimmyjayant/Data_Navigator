@@ -1,24 +1,3 @@
-document.addEventListener("DOMContentLoaded", function() {
-    const navbar = document.getElementsByClassName("navbar")[0];
-    const navbar_element = navbar.getElementsByTagName("a");
-    const link = Array.from(navbar_element);
-    console.log(link);
-    var linkfound = 0;
-
-    link.forEach((link) => {
-        if(window.location.href == link.href)
-        {
-            linkfound = 1;
-            link.classList.add("active");
-        }
-    });
-
-    if(linkfound == 0)
-    {
-        link[1].classList.add("active");
-    }
-});
-
 var page = document.getElementById("page");
 var max = document.getElementById("max");
 var total_records = document.getElementById("total_records");
