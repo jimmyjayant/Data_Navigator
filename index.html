@@ -5,338 +5,111 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="author" content="Jimmy Jayant">
         <meta name="description" content="This is a pagination project built in html5, css3, vanilla js, php 8.0+, ajax, mysql database.">
-        <title>Pagination</title>
+        <title>Pagination 1</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <h1>Pagination</h1>
-        <div>
-            <button type="button" id="search_section" onclick="showSearchdiv()">Search</button>
-            <div id="filter">
-                <button type="button" id="closebutton" onclick="closefilter()">&times;</button>
-                <div>
-                    <label for="serial_number">Serial Number</label>
-                    <select id="serial_num_op" name="serial_num_op">
-                        <option value="equal">=</option>
-                        <option value="greater">&gt;</option>
-                        <option value="less">&lt;</option>
-                    </select>
-                    <input type="number" id="serial_number" placeholder="Enter Serial Number" step="1" min="1" max="2844047">
-                </div>
-                
-                <div>
-                    <label for="employee_number">Employee Number</label>
-                    <select id="emp_num_op" name="emp_num_op">
-                        <option value="equal">=</option>
-                        <option value="greater">&gt;</option>
-                        <option value="less">&lt;</option>
-                    </select>
-                    <input type="number" id="employee_number" placeholder="Enter Employee Number" step="1" min="10000" max="499999">
-                </div>
-                
-                <div>
-                    <label for="salary">Salary</label>
-                    <select id="sal_op" name="sal_op">
-                        <option value="equal">=</option>
-                        <option value="greater">&gt;</option>
-                        <option value="less">&lt;</option>
-                    </select>
-                    <input type="number" id="salary" placeholder="Enter Salary" step="1" min="10000" max="99999">
-                </div>
-                
-                <div>
-                    <label for="from_date">From Date</label>
-                    <select id="fromdate_op" name="fromdate_op">
-                        <option value="equal">=</option>
-                        <option value="greater">&gt;</option>
-                        <option value="less">&lt;</option>
-                    </select>
-                    <input type="date" id="from_date">
-                </div>
-                
-                <div>
-                    <label for="to_date">To Date</label>
-                    <select id="todate_op" name="todate_op">
-                        <option value="equal">=</option>
-                        <option value="greater">&gt;</option>
-                        <option value="less">&lt;</option>
-                    </select>
-                    <input type="date" id="to_date">
-                </div>
-                
-                <div>
-                    <label>Order</label>
-                    <br>
-                    <input type="radio" id="ascending" value="ascending" name="order" checked>
-                    <label for="ascending">Ascending Order</label>
-                    <br>
-                    <input type="radio" id="descending" value="descending" name="order">
-                    <label for="descending">Descending Order</label>
-                </div>
-
-                <div>
-                    <label>Order By</label>
-                    <br>
-                    <select id="order_by" name="order_by">
-                        <option value="employee number">Employee Number</option>
-                        <option value="salary">Salary</option>
-                        <option value="fromdate">From Date</option>
-                        <option value="todate">To Date</option>
-                    </select>
-                </div>
-
-                <button type="button" onclick="searchData()">Search Data</button>
+        <div class="header">
+            <h1>Pagination</h1>
+            <div class="navbar">
+                <a href="index.html" target="_self">Pagination Style 1</a>
+                <a href="pagination2.html" target="_self">Pagination Style 2</a>
             </div>
         </div>
-        <div id="data"></div>
-        <div id="total_records"></div>
-        <div id="page_limit">Enter a number between <span id="min">1</span> and <span id="max"></span>:- </div>
-        <div id="pagination">
-            <button type="button" onclick="left()">&lt;</button>
-            <input type="number" id="page" value="1" step="1" min="1">
-            <button type="button" onclick="right()">&gt;</button>
-        </div>
-        <script>
-            var page = document.getElementById("page");
-            var max = document.getElementById("max");
-            var total_records = document.getElementById("total_records");
-            var page_limit_div = document.getElementById("page_limit");
-            var pagination_div = document.getElementById("pagination");
-            var isSearchActive = 0;
-            var SearchData = "";
 
-            window.addEventListener("load", function() {
-                if(window.location.protocol == 'file:')
-                {
-                    alert("Please run this project from a web server.");
-                }
-                else
-                {
-                    getdata(0,1);
-                }
-            });
-
-            function left()
-            {
-                if(Number(page.value) != 1)
-                {
-                    page.value = Number(page.value) - 1;
-                    if(isSearchActive == 1)
-                    {
-                        console.log(SearchData);
-                        getdata(1, page.value, SearchData);
-                    }
-                    else
-                    {
-                        getdata(0, page.value);
-                    }
-                }
-            }
-
-            function right()
-            {
-                if(Number(page.value) != Number(max.innerHTML))
-                {
-                    page.value = Number(page.value) + 1;
-                    if(isSearchActive == 1)
-                    {
-                        console.log(SearchData);
-                        getdata(1, page.value, SearchData);
-                    }
-                    else
-                    {
-                        getdata(0, page.value);
-                    }
-                    //getdata(0, Number(page.value));
-                }
-            }
-
-            page.addEventListener("change", function() {
-                //console.log(page.value);
-                if(isSearchActive == 1)
-                {
-                    if(Number(page.value) > Number(max.innerHTML))
-                    {
-                        page.value = Number(max.innerHTML);
-                        alert('Page number cannot be more than ' + max.innerHTML);
-                    }
-                    getdata(1, page.value, SearchData);
-                }
-                else
-                {
-                    getdata(0, page.value);
-                }
-                //getdata(0, page.value, "");
-            });
-
-            function getdata(isSearchActive = 0, pageNumber = 1, SearchData = "")
-            {
-                var xhttp = new XMLHttpRequest();
-                
-                if(Number(page.value) > Number(max.innerHTML))
-                {
-                    pageNumber = Number(max.innerHTML);
-                }
-                else if(Number(page.value) < 1)
-                {
-                    pageNumber = 1;
-                }
-                else
-                {
-                    pageNumber = page.value;
-                }
-
-                xhttp.onload = function() {
-                    console.log(this.responseText);
-                    var responseData = JSON.parse(this.responseText);
-                    if(responseData.totalrows && responseData.totalrows != '0')
-                    {
-                        max.innerHTML = Math.ceil(Number(responseData.totalrows) / 10);
-                        total_records.innerHTML = "Total Records found:- " + responseData.totalrows;
-                    }
-                    else
-                    {
-                        total_records.innerHTML = "";
-                        page_limit_div.style.display = "none";
-                        pagination.style.display = "none";
-                    }
+        <div class="main">
+            <div>
+                <button type="button" id="search_section" onclick="showSearchdiv()">Search</button>
+                <div id="filter">
+                    <button type="button" id="closebutton" onclick="closefilter()">&times;</button>
+                    <div>
+                        <label for="serial_number">Serial Number</label>
+                        <select id="serial_num_op" name="serial_num_op">
+                            <option value="equal">=</option>
+                            <option value="greater">&gt;</option>
+                            <option value="less">&lt;</option>
+                        </select>
+                        <input type="number" id="serial_number" placeholder="Enter Serial Number" step="1" min="1" max="2844047">
+                    </div>
                     
-                    if(responseData.pagedata && responseData.pagedata != '')
-                    {
-                        document.getElementById("data").innerHTML = responseData.pagedata;
-                    }
-                    else if(responseData.error)
-                    {
-                        document.getElementById("data").innerHTML = responseData.error;
-                        document.getElementById("data").style.color = "red";
-                    }
-                }
-                xhttp.open("GET", 
-                "pagination.php?isSearchActive=" + isSearchActive + 
-                "&page=" + pageNumber + 
-                "&SearchData=" + SearchData, 
-                true);
-                xhttp.send();
-            }
+                    <div>
+                        <label for="employee_number">Employee Number</label>
+                        <select id="emp_num_op" name="emp_num_op">
+                            <option value="equal">=</option>
+                            <option value="greater">&gt;</option>
+                            <option value="less">&lt;</option>
+                        </select>
+                        <input type="number" id="employee_number" placeholder="Enter Employee Number" step="1" min="10000" max="499999">
+                    </div>
+                    
+                    <div>
+                        <label for="salary">Salary</label>
+                        <select id="sal_op" name="sal_op">
+                            <option value="equal">=</option>
+                            <option value="greater">&gt;</option>
+                            <option value="less">&lt;</option>
+                        </select>
+                        <input type="number" id="salary" placeholder="Enter Salary" step="1" min="10000" max="99999">
+                    </div>
+                    
+                    <div>
+                        <label for="from_date">From Date</label>
+                        <select id="fromdate_op" name="fromdate_op">
+                            <option value="equal">=</option>
+                            <option value="greater">&gt;</option>
+                            <option value="less">&lt;</option>
+                        </select>
+                        <input type="date" id="from_date">
+                    </div>
+                    
+                    <div>
+                        <label for="to_date">To Date</label>
+                        <select id="todate_op" name="todate_op">
+                            <option value="equal">=</option>
+                            <option value="greater">&gt;</option>
+                            <option value="less">&lt;</option>
+                        </select>
+                        <input type="date" id="to_date">
+                    </div>
+                    
+                    <div>
+                        <label>Order</label>
+                        <br>
+                        <input type="radio" id="ascending" value="ascending" name="order" checked>
+                        <label for="ascending">Ascending Order</label>
+                        <br>
+                        <input type="radio" id="descending" value="descending" name="order">
+                        <label for="descending">Descending Order</label>
+                    </div>
 
-            function showSearchdiv()
-            {
-                let searchDiv = document.getElementById("filter");
-                searchDiv.style.display = "block";
-            }
+                    <div>
+                        <label>Order By</label>
+                        <br>
+                        <select id="order_by" name="order_by">
+                            <option value="employee number">Employee Number</option>
+                            <option value="salary">Salary</option>
+                            <option value="fromdate">From Date</option>
+                            <option value="todate">To Date</option>
+                        </select>
+                    </div>
+                    <button type="button" onclick="searchData()">Search Data</button>
+                </div>
+            </div>
 
-            function closefilter()
-            {
-                let searchDiv = document.getElementById("filter");
-                searchDiv.style.display = "none";
-            }
+            <div id="data"></div>
+            <div id="total_records"></div>
+            <div id="page_limit">Enter a number between <span id="min">1</span> and <span id="max"></span>:- </div>
+            <div id="pagination">
+                <button type="button" onclick="left()">&lt;</button>
+                <input type="number" id="page" value="1" step="1" min="1">
+                <button type="button" onclick="right()">&gt;</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Copyright &copy;Pagination 2026
+        </div>
 
-            function searchData()
-            {
-                page.value = 1;
-                var error = 0;
-                SearchData = "";
-                let serialNumber = document.getElementById("serial_number").value.trim();
-                if(serialNumber != "")
-                {
-                    if(Math.floor(Number(serialNumber)) < 1 || Math.floor(Number(serialNumber)) > 2844047)
-                    {
-                        error = 1;
-                        alert('Serial Number must be between 1 and 2844047!');
-                        return;
-                    }
-                }
-
-                let employeeNumber = document.getElementById("employee_number").value.trim();
-                if(employeeNumber != "")
-                {
-                    if(Math.floor(Number(employeeNumber)) < 10000 || Math.floor(Number(employeeNumber)) > 499999)
-                    {
-                        error = 1;
-                        alert("Employee Number must be between 10000 and 499999!");
-                        return;
-                    }
-                }
-                
-                let salary = document.getElementById("salary").value.trim();
-                if(salary != "")
-                {
-                    if(Math.floor(Number(salary)) < 10000 || Math.floor(Number(salary)) > 99999)
-                    {
-                        error = 1;
-                        alert("Salary must be between 10000 and 99999!");
-                        return;
-                    }
-                }
-
-                let from_date = document.getElementById("from_date").value.trim();
-                let to_date = document.getElementById("to_date").value.trim();
-
-                let serial_number_operator = document.getElementById("serial_num_op").value;
-                //console.log(serial_number_operator);
-                let employee_number_operator = document.getElementById("emp_num_op").value;
-                //console.log(employee_number_operator);
-                let salary_operator = document.getElementById("sal_op").value;
-                //console.log(salary_operator);
-                let fromdate_operator = document.getElementById("fromdate_op").value;
-                //console.log(fromdate_operator);
-                let todate_operator = document.getElementById("todate_op").value;
-                //console.log(todate_operator);
-                let order = document.querySelector('input[name="order"]:checked').value;
-                //console.log(order);
-                let orderby = document.getElementById("order_by").value;
-                //console.log(orderby);
-
-                if(error == 0)
-                {
-                    //var SearchData = "";
-                    if(serialNumber != '' && serial_number_operator == 'equal')
-                    {
-                        SearchData += "serial_number_operator=" + serial_number_operator + 
-                        "&sno=" + serialNumber;
-                        console.log(SearchData);
-                        SearchData = encodeURIComponent(SearchData);
-                        getdata(1,1,SearchData);
-                        return;
-                    }
-                    else if(serialNumber != '')
-                    {
-                        SearchData += "serial_number_operator=" + serial_number_operator + 
-                        "&sno=" + serialNumber;
-                    }
-
-                    if(employeeNumber != '')
-                    {
-                        SearchData += "&employee_number_operator=" + employee_number_operator + 
-                        "&eno=" + employeeNumber;
-                    }
-
-                    if(salary != '')
-                    {
-                        SearchData += "&salary_operator=" + salary_operator + 
-                        "&sal=" + salary;
-                    }
-
-                    if(from_date != '')
-                    {
-                        SearchData += "&fromdate_operator=" + fromdate_operator + 
-                        "&fromdate=" + from_date;
-                    }
-
-                    if(to_date != '')
-                    {
-                        SearchData += "&todate_operator=" + todate_operator + 
-                        "&todate=" + to_date;
-                    }
-
-                    SearchData += "&order=" + order + "&orderby=" + orderby;
-
-                    SearchData = encodeURIComponent(SearchData);
-                    //console.log(SearchData);
-                    getdata(1,1,SearchData);
-                    isSearchActive = 1;
-                }
-            }
-        </script>
+        <script src="script.js"></script>
     </body>
 </html>

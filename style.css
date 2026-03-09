@@ -6,6 +6,58 @@ body {
     margin:0;
     padding:0;
     text-align:center;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+.active {
+    background-color:#111;
+}
+
+.main {
+    flex:1;
+}
+
+h1 {
+    background-color:#f1f1f1;
+    margin:0;
+    padding:1rem 0;
+}
+
+.navbar {
+    display:flex;
+    padding:0;
+    flex-wrap:wrap;
+    flex-direction:row;
+    background-color:#555;
+}
+
+.navbar a {
+    text-decoration:none;
+    cursor:pointer;
+    color:white;
+    padding:1rem 1.5rem;
+}
+
+.navbar a:hover {
+    background-color:#111;
+}
+
+div:has(#search_section) {
+    padding:1rem 0;
+}
+
+#data {
+    padding:1rem 0;
+}
+
+#total_records {
+    padding:1rem 0;
+}
+
+#page_limit {
+    padding:1rem 0;
 }
 
 #pagination {
@@ -13,6 +65,7 @@ body {
     flex-direction:row;
     flex-wrap:nowrap;
     justify-content:center;
+    padding:1rem 0;
 }
 
 #page {
@@ -76,6 +129,8 @@ body {
     right:0;
 }
 
-#page_limit {
-    margin:1rem 0;
+.footer {
+    background-color:#f1f1f1;
+    padding:1rem 0;
+    margin:0;
 }
