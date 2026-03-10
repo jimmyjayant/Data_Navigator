@@ -129,12 +129,14 @@ function showSearchdiv()
 {
     let searchDiv = document.getElementById("filter");
     searchDiv.style.display = "block";
+    document.getElementById("search_section").style.display = "none";
 }
 
 function closefilter()
 {
     let searchDiv = document.getElementById("filter");
     searchDiv.style.display = "none";
+    document.getElementById("search_section").style.display = "block";
 }
 
 function searchData()
