@@ -24,7 +24,7 @@ function left()
         page.value = Number(page.value) - 1;
         if(isSearchActive == 1)
         {
-            console.log(SearchData);
+            //console.log(SearchData);
             getdata(1, page.value, SearchData);
         }
         else
@@ -41,38 +41,31 @@ function right()
         page.value = Number(page.value) + 1;
         if(isSearchActive == 1)
         {
-            console.log(SearchData);
+            //console.log(SearchData);
             getdata(1, page.value, SearchData);
         }
         else
         {
             getdata(0, page.value);
         }
-        //getdata(0, Number(page.value));
     }
 }
 
 page.addEventListener("change", function() {
-    //console.log(page.value);
-    if(isSearchActive == 1)
+    if(Number(page.value) > Number(max.innerHTML))
     {
-        if(Number(page.value) > Number(max.innerHTML))
+        page.value = Number(max.innerHTML);
+        alert('Page number cannot be more than ' + max.innerHTML);
+
+        if(isSearchActive == 1)
         {
-            page.value = Number(max.innerHTML);
-            alert('Page number cannot be more than ' + max.innerHTML);
+            getdata(1, page.value, SearchData);
         }
-        getdata(1, page.value, SearchData);
-    }
-    else
-    {
-        if(Number(page.value) > Number(max.innerHTML))
+        else
         {
-            page.value = Number(max.innerHTML);
-            alert('Page number cannot be more than ' + max.innerHTML);
+            getdata(0, page.value);
         }
-        getdata(0, page.value);
     }
-    //getdata(0, page.value, "");
 });
 
 function getdata(isSearchActive = 0, pageNumber = 1, SearchData = "")
@@ -99,6 +92,8 @@ function getdata(isSearchActive = 0, pageNumber = 1, SearchData = "")
         {
             max.innerHTML = Math.ceil(Number(responseData.totalrows) / 10);
             total_records.innerHTML = "Total Records found:- " + responseData.totalrows;
+            page_limit_div.style.display = "block";
+            pagination.style.display = "flex";
         }
         else
         {
@@ -106,7 +101,7 @@ function getdata(isSearchActive = 0, pageNumber = 1, SearchData = "")
             page_limit_div.style.display = "none";
             pagination.style.display = "none";
         }
-        
+
         if(responseData.pagedata && responseData.pagedata != '')
         {
             document.getElementById("data").innerHTML = responseData.pagedata;
@@ -114,7 +109,6 @@ function getdata(isSearchActive = 0, pageNumber = 1, SearchData = "")
         else if(responseData.error)
         {
             document.getElementById("data").innerHTML = responseData.error;
-            document.getElementById("data").style.color = "red";
         }
     }
     xhttp.open("GET", 
@@ -201,7 +195,7 @@ function searchData()
         {
             SearchData += "serial_number_operator=" + serial_number_operator + 
             "&sno=" + serialNumber;
-            console.log(SearchData);
+            //console.log(SearchData);
             SearchData = encodeURIComponent(SearchData);
             getdata(1,1,SearchData);
             return;
@@ -248,7 +242,7 @@ function searchData()
         }
 
         SearchData = encodeURIComponent(SearchData);
-        console.log(SearchData);
+        //console.log(SearchData);
         getdata(1,1,SearchData);
         isSearchActive = 1;
     }

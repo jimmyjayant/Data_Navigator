@@ -198,7 +198,7 @@ try
                     else
                     {
                         $data['totalrows'] = 0;
-                        $data['error'] = 'No record found!';
+                        $data['error'] = "<p style='color:red;'>No record found!</p>";
                         $data['pagedata'] = '';
                         $data = json_encode($data);
                         echo $data;
@@ -331,7 +331,7 @@ try
                     else
                     {
                         $data['totalrows'] = 0;
-                        $data['error'] = 'No record found!';
+                        $data['error'] = "<p style='color:red;'>No record found!</p>";
                         $data['pagedata'] = '';
                         $data = json_encode($data);
                         echo $data;
@@ -349,9 +349,6 @@ try
                 $row = $result->fetch_assoc();
                 $totalrows = $row['totalrows'];
                 $data["totalrows"] = $totalrows;
-
-                //$num_of_pages = ceil($row['NUM_ROWS'] / 10);
-                //echo $num_of_pages; // 284405
             }
 
             $page = $_GET['page'] ? $_GET['page'] : 1;
