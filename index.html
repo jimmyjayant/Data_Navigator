@@ -109,24 +109,34 @@
                     </div>
                     
                     <div>
-                        <label>Order</label>
-                        <br>
-                        <input type="radio" id="ascending" value="ascending" name="order" checked>
-                        <label for="ascending">Ascending Order</label>
-                        <br>
-                        <input type="radio" id="descending" value="descending" name="order">
-                        <label for="descending">Descending Order</label>
+                        <div>
+                            <label>Order</label>
+                        </div>
+
+                        <div>
+                            <input type="radio" id="ascending" value="ascending" name="order" checked>
+                            <label for="ascending">Ascending Order</label>
+                        </div>
+
+                        <div>
+                            <input type="radio" id="descending" value="descending" name="order">
+                            <label for="descending">Descending Order</label>
+                        </div>
                     </div>
 
                     <div>
-                        <label>Order By</label>
-                        <br>
-                        <select id="order_by" name="order_by">
-                            <option value="employee number">Employee Number</option>
-                            <option value="salary">Salary</option>
-                            <option value="fromdate">From Date</option>
-                            <option value="todate">To Date</option>
-                        </select>
+                        <div>
+                            <label>Order By</label>
+                        </div>
+
+                        <div>
+                            <select id="order_by" name="order_by">
+                                <option value="employee number">Employee Number</option>
+                                <option value="salary">Salary</option>
+                                <option value="fromdate">From Date</option>
+                                <option value="todate">To Date</option>
+                            </select>
+                        </div>
                     </div>
                     <button type="button" onclick="searchData()">Search Data</button>
                     <button type="button" onclick="resetData()">Reset Data</button>
@@ -144,7 +154,9 @@
         </div>
         
         <div class="footer">
-            Copyright &copy;Pagination 1 2026
+            Copyright &copy;Jimmy Jayant 2026
+            <br>
+            All rights reserved.
         </div>
 
         <script src="script.js"></script>
