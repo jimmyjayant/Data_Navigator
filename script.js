@@ -88,27 +88,20 @@ function getdata(isSearchActive = 0, pageNumber = 1, SearchData = "")
     xhttp.onload = function() {
         //console.log(this.responseText);
         var responseData = JSON.parse(this.responseText);
-        if(responseData.totalrows && responseData.totalrows != '0')
+        if(responseData.status == 'success')
         {
             max.innerHTML = Math.ceil(Number(responseData.totalrows) / 10);
             total_records.innerHTML = "Total Records found:- " + responseData.totalrows;
             page_limit_div.style.display = "block";
             pagination.style.display = "flex";
+            document.getElementById("data").innerHTML = responseData.pagedata;
         }
         else
         {
+            document.getElementById("data").innerHTML = responseData.error;
             total_records.innerHTML = "";
             page_limit_div.style.display = "none";
             pagination.style.display = "none";
-        }
-
-        if(responseData.pagedata && responseData.pagedata != '')
-        {
-            document.getElementById("data").innerHTML = responseData.pagedata;
-        }
-        else if(responseData.error)
-        {
-            document.getElementById("data").innerHTML = responseData.error;
         }
     }
     xhttp.open("GET", 

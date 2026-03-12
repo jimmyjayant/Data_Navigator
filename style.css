@@ -11,11 +11,8 @@ body {
     min-height:100vh;
 }
 
-.active {
-    background-color:#111;
-}
-
 .main {
+    padding:1rem;
     flex:1;
 }
 
@@ -25,95 +22,20 @@ h1 {
     padding:1rem 0;
 }
 
-.navbar {
-    display:flex;
-    padding:0;
-    flex-wrap:wrap;
-    flex-direction:row;
-    background-color:#555;
-}
 
-.navbar a {
-    text-decoration:none;
-    cursor:pointer;
-    color:white;
-    padding:1rem 1.5rem;
-}
-
-.navbar a:hover {
-    background-color:#111;
-}
-
-div:has(#search_section) {
+/* The div element that contains the search button and the search box element */
+#searchbox {
     padding:1rem 0;
 }
 
+
+/* The Search button below the heading of the website */
 #search_section {
     margin:0 auto;
 }
 
-#data {
-    padding:1rem 0;
-}
 
-#total_records {
-    padding:1rem 0;
-}
-
-#page_limit {
-    padding:1rem 0;
-}
-
-#pagination {
-    display:flex;
-    flex-direction:row;
-    flex-wrap:nowrap;
-    justify-content:center;
-    padding:1rem 0;
-}
-
-#page {
-    text-align:center;
-    padding:1rem 0;
-    margin:0 1rem;
-}
-
-#page:invalid {
-    border:2px solid red;
-}
-
-#page:valid {
-    border:2px solid green;
-}
-
-#pagination button {
-    padding:0 1rem;
-    font-size:1rem;
-}
-
-#table {
-    border:1px solid black;
-    border-collapse:collapse;
-    padding:1rem;
-    margin:1rem auto;
-}
-
-#table tr {
-    text-align:center;
-    padding:1rem;
-}
-
-#table th {
-    text-align:center;
-    padding:1rem;
-    background-color:#f1f1f1;
-}
-
-#table td {
-    text-align:center;
-    padding:1rem;
-}
-
+/* Start of CSS of Search, Sort & Filter box */
 #filter {
     display:none;
     margin:1rem auto;
@@ -148,18 +70,94 @@ div:has(#search_section) {
 }
 
 #closebutton {
-    font-size:2rem;
+    font-size:clamp(1rem, 1rem + 2vw, 2rem);
     position:absolute;
     right:0;
 }
+/* End of the CSS of Search, Sort & Filter box */
 
+
+/* Start of the CSS of table that shows data from salaries table */
+#table {
+    border:1px solid black;
+    border-collapse:collapse;
+    padding:1rem;
+    margin:1rem auto;
+}
+
+#table tr {
+    text-align:center;
+    padding:1rem;
+}
+
+#table th {
+    text-align:center;
+    padding:1rem;
+    background-color:#f1f1f1;
+}
+
+#table td {
+    text-align:center;
+    padding:1rem;
+}
+/* End of the CSS of table that shows data from salaries table */
+
+
+/* Start of the CSS of element that shows total number of records on success */
+#total_records {
+    padding:1rem 0;
+}
+/* End of the CSS of element that shows total number of records on success */
+
+
+/* Start of the CSS of element that shows range of page limit on success */
+#page_limit {
+    padding:1rem 0;
+}
+/* End of the CSS of element that shows range of page limit on success */
+
+
+/* Start of the CSS of element that contains the left, number type input element, and right button to go to respective page number */
+#pagination {
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    justify-content:center;
+    padding:1rem;
+}
+
+#pagination button {
+    padding:0 1rem;
+    font-size:1rem;
+}
+
+/* CSS of the number type input element */
+#page {
+    text-align:center;
+    padding:1rem 0;
+    margin:0 1rem;
+}
+
+/* When number type input element has number that is beyond range */
+#page:invalid {
+    border:2px solid red;
+}
+
+/* When number type input element has number within range */
+#page:valid {
+    border:2px solid green;
+}
+/* End of the CSS of element that contains the left, number type input element, and right button to go to respective page number */
+
+/* Start of the CSS of footer of the website */
 .footer {
     background-color:#f1f1f1;
     padding:1rem 0;
     margin:0;
 }
+/* Start of the CSS of footer of the website */
 
-
+/* Start of the CSS of media queries */
 @media screen and (max-width:500px) {
     #filter > div {
         flex-direction:column;
@@ -178,3 +176,4 @@ div:has(#search_section) {
         padding:0.5rem;
     }
 }
+/* End of the CSS of media queries */

@@ -10,20 +10,33 @@
     </head>
     <body>
         <div class="header">
+            <!-- Main heading of the website. -->
             <h1>Pagination 1</h1>
         </div>
 
         <div class="main">
-            <div>
+            <!-- The div element with id='searchbox' contains both the Search button and the Search box. -->
+            <div id="searchbox">
+                <!-- Search button used to show the search box. Upon clicking, the search button disappears and search box appears. -->
                 <button type="button" id="search_section" onclick="showSearchdiv()">Search</button>
+
+                <!-- The div element with id='filter' contains the search box. -->
                 <div id="filter">
+                    <!-- The close button which closes the search box and search button reappears. -->
                     <button type="button" id="closebutton" onclick="closefilter()">&times;</button>
+
                     <div>
+                        <h3><u>Search, Sort & Filter</u></h3>
+                    </div>
+
+                    <div>
+                        <!-- The div element for the serial number. -->
                         <div>
                             <label for="serial_number">Serial Number</label>
                         </div>
 
                         <div>
+                            <!-- The select element is used to select the operator that is equal to, less than or greater than a particular serial number. -->
                             <select id="serial_num_op" name="serial_num_op">
                                 <option value="equal">=</option>
                                 <option value="greater">&gt;</option>
@@ -32,16 +45,19 @@
                         </div>
                         
                         <div>
+                            <!-- The number input element used to enter the serial number of the record of the salaries table. It must be greater than 1 and less than 2844047. -->
                             <input type="number" id="serial_number" placeholder="Enter Serial Number" step="1" min="1" max="2844047">
                         </div>
                     </div>
                     
                     <div>
+                        <!-- The div element for the employee number. -->
                         <div>
                             <label for="employee_number">Employee Number</label>
                         </div>
 
                         <div>
+                            <!-- The select element is used to select the operator that is equal to, less than or greater than a particular employee number. -->
                             <select id="emp_num_op" name="emp_num_op">
                                 <option value="equal">=</option>
                                 <option value="greater">&gt;</option>
@@ -50,16 +66,19 @@
                         </div>
 
                         <div>
+                            <!-- The number input element used to enter the employee number of the record of salaries table. It must be greater than 10000 and less than 499999. -->
                             <input type="number" id="employee_number" placeholder="Enter Employee Number" step="1" min="10000" max="499999">
                         </div>
                     </div>
                     
                     <div>
+                        <!-- The div element for the salary. -->
                         <div>
                             <label for="salary">Salary</label>    
                         </div>
 
                         <div>
+                            <!-- The select element is used to select the operator that is equal to, less than or greater than a particular salary. -->
                             <select id="sal_op" name="sal_op">
                                 <option value="equal">=</option>
                                 <option value="greater">&gt;</option>
@@ -68,16 +87,19 @@
                         </div>
 
                         <div>
+                            <!-- The number input element used to enter the salary of salaries table. It must be greater than 10000 and less than 99999. -->
                             <input type="number" id="salary" placeholder="Enter Salary" step="1" min="10000" max="99999">
                         </div>
                     </div>
                     
                     <div>
+                        <!-- The div element for the From Date. -->
                         <div>
                             <label for="from_date">From Date</label>
                         </div>
 
                         <div>
+                            <!-- The select element is used to select the operator that is equal to, less than or greater than a particular From Date. -->
                             <select id="fromdate_op" name="fromdate_op">
                                 <option value="equal">=</option>
                                 <option value="greater">&gt;</option>
@@ -86,16 +108,19 @@
                         </div>
 
                         <div>
+                            <!-- The date input element used to enter the from date of salaries table. -->
                             <input type="date" id="from_date">
                         </div>
                     </div>
                     
                     <div>
+                        <!-- The div element for the To Date. -->
                         <div>
                             <label for="to_date">To Date</label>
                         </div>
 
                         <div>
+                            <!-- The select element is used to select the operator that is equal to, less than or greater than a particular To Date. -->
                             <select id="todate_op" name="todate_op">
                                 <option value="equal">=</option>
                                 <option value="greater">&gt;</option>
@@ -104,32 +129,38 @@
                         </div>
 
                         <div>
+                            <!-- The date input element used to enter the to date of salaries table. -->
                             <input type="date" id="to_date">
                         </div>
                     </div>
                     
                     <div>
+                        <!-- The div element for the Order. -->
                         <div>
                             <label>Order</label>
                         </div>
 
                         <div>
+                            <!-- The radio type input element that is used to select the ascending order of the records of salaries table. -->
                             <input type="radio" id="ascending" value="ascending" name="order" checked>
                             <label for="ascending">Ascending Order</label>
                         </div>
 
                         <div>
+                            <!-- The radio type input element that is used to select the descending order of the records of salaries table. -->
                             <input type="radio" id="descending" value="descending" name="order">
                             <label for="descending">Descending Order</label>
                         </div>
                     </div>
 
                     <div>
+                        <!-- The div element for the Order By. -->
                         <div>
                             <label>Order By</label>
                         </div>
 
                         <div>
+                            <!-- The select element is used to select the order in which the records of salaries table will be sorted, by employee number, by salary, by from date, by to date. -->
                             <select id="order_by" name="order_by">
                                 <option value="employee number">Employee Number</option>
                                 <option value="salary">Salary</option>
@@ -138,21 +169,38 @@
                             </select>
                         </div>
                     </div>
+
+                    <!-- The Search Data button is used to search the records in salaries table according to data provided in above elements. -->
                     <button type="button" onclick="searchData()">Search Data</button>
+
+                    <!-- The Reset Data button is used to reset the above elements in search box to their default value. -->
                     <button type="button" onclick="resetData()">Reset Data</button>
                 </div>
             </div>
 
+            <!-- The div element with id='data' is used to show the result of the Search from the salaries table in the form of a table or an error message in red color stating 'No records found!' or 'Database Connection Failed!'. It shows data in form of table of salaries table in rows of 10 when the webpage first loads or refreshes. -->
             <div id="data"></div>
+
+            <!-- The div element with id='total_records' shows the total number of records of salaries table when the webpage first loads or refreshes. Or, it shows the total number of records when the salaries table is being searched using given parameters. Or, its content will be an empty string if no record found message appears. -->
             <div id="total_records"></div>
+
+            <!-- The div element with id='page_limit' shows the range of the pagination, that is, between 1(default) and 284405(default, on page load, or when the page refreshes). The maximum number of page limit depends on the total records found when a search is done and is successful. So, max page number = Floor value of total records / 10. It disappears when no record found message appears. -->
             <div id="page_limit">Enter a number between <span id="min">1</span> and <span id="max"></span>:- </div>
+
+            <!-- The div element with id='pagination' has three elements, that is, < button, input type number element, and > button. -->
             <div id="pagination">
+                <!-- The < button is used to view the previous records of the data in form of table. -->
                 <button type="button" onclick="left()">&lt;</button>
+
+                <!-- The input type number element is used to manually enter and jump to a specific page to show its respective records in form of a table. -->
                 <input type="number" id="page" value="1" step="1" min="1">
+
+                <!-- The > button is used to view the next records of the data in form of table. -->
                 <button type="button" onclick="right()">&gt;</button>
             </div>
         </div>
         
+        <!-- The div element for the footer of webpage. -->
         <div class="footer">
             Copyright &copy;Jimmy Jayant 2026
             <br>

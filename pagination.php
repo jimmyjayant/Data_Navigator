@@ -188,18 +188,17 @@ try
                         
                         echo "</table>";
                         
-                        $data["pagedata"] = ob_get_contents();
+                        $data['pagedata'] = ob_get_contents();
                         ob_end_clean();
-
-                        $data["totalrows"] = 1;
+                        $data['status'] = 'success';
+                        $data['totalrows'] = 1;
                         $data = json_encode($data);
                         echo $data;
                     }
                     else
                     {
-                        $data['totalrows'] = 0;
+                        $data['status'] = 'error';
                         $data['error'] = "<p style='color:red;'>No record found!</p>";
-                        $data['pagedata'] = '';
                         $data = json_encode($data);
                         echo $data;
                     }
@@ -265,13 +264,9 @@ try
                     {
                         $sql .= " ORDER BY $orderby $order";
                     }
-
-                    //echo json_encode($sql);
                     
                     $result = $conn->query($sql);
                     $data['totalrows'] = $result->num_rows;
-
-                    //echo json_encode($result);
 
                     if($result->num_rows > 0)
                     {
@@ -325,14 +320,14 @@ try
                             ob_end_clean();
                         }
 
+                        $data['status'] = 'success';
                         $jsonData = json_encode($data);
                         echo $jsonData;
                     }
                     else
                     {
-                        $data['totalrows'] = 0;
+                        $data['status'] = 'error';
                         $data['error'] = "<p style='color:red;'>No record found!</p>";
-                        $data['pagedata'] = '';
                         $data = json_encode($data);
                         echo $data;
                     }
@@ -347,8 +342,7 @@ try
             if($result->num_rows > 0)
             {
                 $row = $result->fetch_assoc();
-                $totalrows = $row['totalrows'];
-                $data["totalrows"] = $totalrows;
+                $data['totalrows'] = $row['totalrows'];
             }
 
             $page = $_GET['page'] ? $_GET['page'] : 1;
@@ -371,10 +365,11 @@ try
                     $i++;
                 }
                 echo "</table>";
-                $data["pagedata"] = ob_get_contents();
+                $data['pagedata'] = ob_get_contents();
                 ob_end_clean();
             }
 
+            $data['status'] = 'success';
             $jsonData = json_encode($data);
             echo $jsonData;
         }
@@ -382,8 +377,7 @@ try
 }
 catch(Exception $e)
 {
-    $data['totalrows'] = 0;
-    $data['pagedata'] = '';
+    $data['status'] = 'error';
     $data['error'] = "<p style='color:red;'>Database Connection Failed!</p>";
     $data = json_encode($data);
     echo $data;
