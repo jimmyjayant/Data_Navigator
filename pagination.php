@@ -177,8 +177,8 @@ try
                     $result = $conn->query($sql);
                     if($result->num_rows > 0)
                     {
-                        ob_start();
-                        echo "<table id='table'>";
+                        ob_start(); // Output buffering Starts 
+                        //echo "<table id='table'>";
                         echo "<tr><th>S.No.</th><th>Employee Number</th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
                         $row = $result->fetch_assoc();
                         
@@ -186,20 +186,20 @@ try
                         $row['salary'] . "</td><td>" . $row['from_date'] . 
                         "</td><td>" . $row['to_date'] . "</td></tr>";
                         
-                        echo "</table>";
+                        //echo "</table>";
                         
-                        $data['pagedata'] = ob_get_contents();
-                        ob_end_clean();
+                        $data['pagedata'] = ob_get_contents(); // Get contents of output buffer
+                        ob_end_clean(); // Empty and End the output buffer 
                         $data['status'] = 'success';
                         $data['totalrows'] = 1;
-                        $data = json_encode($data);
+                        $data = json_encode($data); // Convert the data to json format 
                         echo $data;
                     }
                     else
                     {
                         $data['status'] = 'error';
                         $data['error'] = "<p style='color:red;'>No record found!</p>";
-                        $data = json_encode($data);
+                        $data = json_encode($data); // Convert the data to json format 
                         echo $data;
                     }
                 }
@@ -262,38 +262,49 @@ try
 
                     if(isset($order) && isset($orderby))
                     {
+                        if(str_ends_with($sql, 'WHERE'))
+                        {
+                            $sql = substr($sql, 0, -5);
+                        }
                         $sql .= " ORDER BY $orderby $order";
                     }
                     
                     $result = $conn->query($sql);
                     $data['totalrows'] = $result->num_rows;
 
-                    if($result->num_rows > 0)
+                    $page = $_GET['page'] ? $_GET['page'] : 1;
+                    $i = (($page - 1) * 10) + 1; // Serial Number, is 1 for page 1, 11 for page 2 and so on.
+
+                    if(isset($serial_number) && $serial_number_operator == '>')
                     {
-                        $page = $_GET['page'] ? $_GET['page'] : 1;
-                        $i = (($page - 1) * 10) + 1;
-                        if(isset($serial_number) && $serial_number_operator == '>')
+                        if($data['totalrows'] > $serial_number)
                         {
-                            $start = $serial_number;
-                            $i = $start + 1;
-                            if($data['totalrows'] > $start)
-                            {
-                                $data['totalrows'] = $data['totalrows'] - $start;
-                            }
-                        }
-                        else if(isset($serial_number) && $serial_number_operator == '<')
-                        {
-                            $limit = $serial_number;
-                            $start = $i - 1;
-                            if($data['totalrows'] > $limit)
-                            {
-                                $data['totalrows'] = $limit;
-                            }
+                            $data['totalrows'] = $data['totalrows'] - $serial_number;
+                            $i = $serial_number + $i; // $i variable is serial number of the record in table in web browser
                         }
                         else
                         {
-                            $start = $i - 1;
+                            $data['totalrows'] = 0;
+                            $data['status'] = 'error';
+                            $data['error'] = "<p style='color:red;'>No record found!</p>";
+                            $data = json_encode($data);
+                            echo $data;
+                            die();
                         }
+                    }
+                    else if(isset($serial_number) && $serial_number_operator == '<')
+                    {
+                        if($data['totalrows'] > $serial_number)
+                        {
+                            $data['totalrows'] = $serial_number;
+                            $limit = $serial_number;
+                        }
+                    }
+
+                    if($data['totalrows'] > 0)
+                    {
+                        // $start variable is index of record
+                        $start = $i - 1;
 
                         $sql .= " LIMIT $start, 10";
 
@@ -301,8 +312,7 @@ try
 
                         if($result->num_rows > 0)
                         {
-                            ob_start();
-                            echo "<table id='table'>";
+                            ob_start(); // Output buffering Starts 
                             echo "<tr><th>S.No.</th><th>Employee Number</th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
                             while($row = $result->fetch_assoc())
                             {
@@ -315,14 +325,13 @@ try
                                     break;
                                 }
                             }
-                            echo "</table>";
-                            $data["pagedata"] = ob_get_contents();
-                            ob_end_clean();
-                        }
 
-                        $data['status'] = 'success';
-                        $jsonData = json_encode($data);
-                        echo $jsonData;
+                            $data["pagedata"] = ob_get_contents(); // Get contents of output buffer
+                            ob_end_clean(); // Empty and End the output buffer
+                            $data['status'] = 'success';
+                            $jsonData = json_encode($data);
+                            echo $jsonData;
+                        }                        
                     }
                     else
                     {
@@ -346,16 +355,17 @@ try
             }
 
             $page = $_GET['page'] ? $_GET['page'] : 1;
-            $i = (($page - 1) * 10) + 1;
+            $i = (($page - 1) * 10) + 1; // Serial Number, is 1 for page 1, 11 for page 2 and so on.
+            // $start variable is the index of record of salaries table, 0 for 1st record, 1 for 2nd and so on.
             $start = $i - 1;
+            // Fetch first 10 records starting from index $start
             $sql = "SELECT * FROM salaries LIMIT $start, 10";
 
             $result = $conn->query($sql);
 
             if($result->num_rows > 0)
             {
-                ob_start();
-                echo "<table id='table'>";
+                ob_start(); // Output buffering Starts 
                 echo "<tr><th>S.No.</th><th>Employee Number</th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
                 while($row = $result->fetch_assoc())
                 {
@@ -364,14 +374,14 @@ try
                     "</td><td>" . $row['to_date'] . "</td></tr>";
                     $i++;
                 }
-                echo "</table>";
+
                 $data['pagedata'] = ob_get_contents();
                 ob_end_clean();
-            }
 
-            $data['status'] = 'success';
-            $jsonData = json_encode($data);
-            echo $jsonData;
+                $data['status'] = 'success';
+                $jsonData = json_encode($data);
+                echo $jsonData;
+            }            
         }
     }
 }

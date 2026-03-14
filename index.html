@@ -179,7 +179,10 @@
             </div>
 
             <!-- The div element with id='data' is used to show the result of the Search from the salaries table in the form of a table or an error message in red color stating 'No records found!' or 'Database Connection Failed!'. It shows data in form of table of salaries table in rows of 10 when the webpage first loads or refreshes. -->
-            <div id="data"></div>
+            <div id="data">
+                <div id="preloader"></div>
+                <table id="table"></table>
+            </div>
 
             <!-- The div element with id='total_records' shows the total number of records of salaries table when the webpage first loads or refreshes. Or, it shows the total number of records when the salaries table is being searched using given parameters. Or, its content will be an empty string if no record found message appears. -->
             <div id="total_records"></div>
