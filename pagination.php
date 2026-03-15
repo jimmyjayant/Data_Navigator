@@ -268,7 +268,7 @@ try
                         }
                         $sql .= " ORDER BY $orderby $order";
                     }
-                    
+
                     $result = $conn->query($sql);
                     $data['totalrows'] = $result->num_rows;
 
@@ -313,7 +313,61 @@ try
                         if($result->num_rows > 0)
                         {
                             ob_start(); // Output buffering Starts 
-                            echo "<tr><th>S.No.</th><th>Employee Number</th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
+                            echo "<tr>";
+                            echo "<th>S.No.</th>";
+                            if($order == 'ASC' && $orderby == 'emp_no')
+                            {
+                                echo "<th>Employee Number<div class='ascending'></div></th>";
+                            }
+                            else if($order == 'DESC' && $orderby == 'emp_no')
+                            {
+                                echo "<th>Employee Number<div class='descending'></div></th>";
+                            }
+                            else
+                            {
+                                echo "<th>Employee Number</th>";
+                            }
+
+                            if($order == 'ASC' && $orderby == 'salary')
+                            {
+                                echo "<th>Salary<div class='ascending'></div></th>";
+                            }
+                            else if($order == 'DESC' && $orderby == 'salary')
+                            {
+                                echo "<th>Salary<div class='descending'></div></th>";
+                            }
+                            else
+                            {
+                                echo "<th>Salary</th>";
+                            }
+
+                            if($order == 'ASC' && $orderby == 'from_date')
+                            {
+                                echo "<th>From Date<div class='ascending'></div></th>";
+                            }
+                            else if($order == 'DESC' && $orderby == 'from_date')
+                            {
+                                echo "<th>From Date<div class='descending'></div></th>";
+                            }
+                            else
+                            {
+                                echo "<th>From Date</th>";
+                            }
+
+                            if($order == 'ASC' && $orderby == 'to_date')
+                            {
+                                echo "<th>To Date<div class='ascending'></div></th>";
+                            }
+                            else if($order == 'DESC' && $orderby == 'to_date')
+                            {
+                                echo "<th>To Date<div class='descending'></div></th>";
+                            }
+                            else
+                            {
+                                echo "<th>To Date</th>";
+                            }
+
+                            echo "</tr>";
                             while($row = $result->fetch_assoc())
                             {
                                 echo "<tr><td>" . $i . "</td><td>" . $row['emp_no'] . "</td><td>" . 
@@ -366,7 +420,7 @@ try
             if($result->num_rows > 0)
             {
                 ob_start(); // Output buffering Starts 
-                echo "<tr><th>S.No.</th><th>Employee Number</th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
+                echo "<tr><th>S.No.</th><th>Employee Number<div class='ascending'></div></th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
                 while($row = $result->fetch_assoc())
                 {
                     echo "<tr><td>" . $i . "</td><td>" . $row['emp_no'] . "</td><td>" . 
