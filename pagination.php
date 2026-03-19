@@ -1,4 +1,15 @@
 <?php
+
+function test_input($data)
+{
+    $data = trim($data);
+    $data = stripslashes($data);
+    $data = htmlspecialchars($data);
+    $data = (int)$data;
+    $data = floor($data);
+    return $data;
+}
+
 try
 {
     $conn = new mysqli("localhost", "root", "", "employees");
@@ -18,7 +29,7 @@ try
                 //var_dump($result);
                 //var_dump($SearchData); // Contains whole parameters in the form of name=value pairs
 
-                if(isset($result['sno']))
+                if(isset($result['sno']) && test_input($result['sno']) != '')
                 {
                     $serial_number = $result['sno'];
 
@@ -41,7 +52,7 @@ try
                     }
                 }
 
-                if(isset($result['eno']))
+                if(isset($result['eno']) && test_input($result['eno']) != '')
                 {
                     $employee_number = $result['eno'];
 
@@ -64,7 +75,7 @@ try
                     }
                 }
 
-                if(isset($result['sal']))
+                if(isset($result['sal']) && test_input($result['sal']) != '')
                 {
                     $salary = $result['sal'];
 
@@ -174,33 +185,50 @@ try
                 {
                     $index = $serial_number - 1;
                     $sql = "SELECT * FROM salaries LIMIT $index, 1";
-                    $result = $conn->query($sql);
-                    if($result->num_rows > 0)
+                    
+                    try
                     {
-                        ob_start(); // Output buffering Starts 
-                        //echo "<table id='table'>";
-                        echo "<tr><th>S.No.</th><th>Employee Number</th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
-                        $row = $result->fetch_assoc();
-                        
-                        echo "<tr><td>" . $serial_number . "</td><td>" . $row['emp_no'] . "</td><td>" . 
-                        $row['salary'] . "</td><td>" . $row['from_date'] . 
-                        "</td><td>" . $row['to_date'] . "</td></tr>";
-                        
-                        //echo "</table>";
-                        
-                        $data['pagedata'] = ob_get_contents(); // Get contents of output buffer
-                        ob_end_clean(); // Empty and End the output buffer 
-                        $data['status'] = 'success';
-                        $data['totalrows'] = 1;
-                        $data = json_encode($data); // Convert the data to json format 
-                        echo $data;
+                        $result = $conn->query($sql);
+                        if(!$result)
+                        {
+                            throw new Exception("Unable to fetch data from salaries table.");
+                        }
+                        else
+                        {
+                            if($result->num_rows > 0)
+                            {
+                                ob_start(); // Output buffering Starts 
+                                echo "<tr><th>S.No.</th><th>Employee Number</th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
+                                $row = $result->fetch_assoc();
+
+                                echo "<tr><td>" . $serial_number . "</td><td>" . $row['emp_no'] . "</td><td>" . 
+                                $row['salary'] . "</td><td>" . $row['from_date'] . 
+                                "</td><td>" . $row['to_date'] . "</td></tr>";
+                                
+                                $data['pagedata'] = ob_get_contents(); // Get contents of output buffer
+                                ob_end_clean(); // Empty and End the output buffer 
+                                $data['status'] = 'success';
+                                $data['totalrows'] = 1;
+                                $data = json_encode($data); // Convert the data to json format 
+                                echo $data;
+                            }
+                            else
+                            {
+                                $data['status'] = 'error';
+                                $data['error'] = "<tr><td style='color:red;'>No record found!</td></tr>";
+                                $data = json_encode($data); // Convert the data to json format 
+                                echo $data;
+                            }
+                        }
                     }
-                    else
+                    catch(Exception $e)
                     {
                         $data['status'] = 'error';
-                        $data['error'] = "<p style='color:red;'>No record found!</p>";
-                        $data = json_encode($data); // Convert the data to json format 
+                        $data['error'] = "<tr><td style='color:red;'>Unable to fetch data from salaries table.</td></tr>";
+                        $data = json_encode($data);
+                        header('Content-Type:application/json');
                         echo $data;
+                        exit();
                     }
                 }
                 else
@@ -269,130 +297,168 @@ try
                         $sql .= " ORDER BY $orderby $order";
                     }
 
-                    $result = $conn->query($sql);
-                    $data['totalrows'] = $result->num_rows;
-
-                    $page = $_GET['page'] ? $_GET['page'] : 1;
-                    $i = (($page - 1) * 10) + 1; // Serial Number, is 1 for page 1, 11 for page 2 and so on.
-
-                    if(isset($serial_number) && $serial_number_operator == '>')
+                    try
                     {
-                        if($data['totalrows'] > $serial_number)
+                        $result = $conn->query($sql);
+                        if(!$result)
                         {
-                            $data['totalrows'] = $data['totalrows'] - $serial_number;
-                            $i = $serial_number + $i; // $i variable is serial number of the record in table in web browser
+                            throw new Exception("Unable to fetch data from salaries table.");
                         }
                         else
                         {
-                            $data['totalrows'] = 0;
-                            $data['status'] = 'error';
-                            $data['error'] = "<p style='color:red;'>No record found!</p>";
-                            $data = json_encode($data);
-                            echo $data;
-                            die();
-                        }
-                    }
-                    else if(isset($serial_number) && $serial_number_operator == '<')
-                    {
-                        if($data['totalrows'] > $serial_number)
-                        {
-                            $data['totalrows'] = $serial_number;
-                            $limit = $serial_number;
-                        }
-                    }
+                            $data['totalrows'] = $result->num_rows;
 
-                    if($data['totalrows'] > 0)
-                    {
-                        // $start variable is index of record
-                        $start = $i - 1;
+                            $page = $_GET['page'] ? $_GET['page'] : 1;
+                            $i = (($page - 1) * 10) + 1; // Serial Number, is 1 for page 1, 11 for page 2 and so on.
 
-                        $sql .= " LIMIT $start, 10";
-
-                        $result = $conn->query($sql);
-
-                        if($result->num_rows > 0)
-                        {
-                            ob_start(); // Output buffering Starts 
-                            echo "<tr>";
-                            echo "<th>S.No.</th>";
-                            if($order == 'ASC' && $orderby == 'emp_no')
+                            if(isset($serial_number) && $serial_number_operator == '>')
                             {
-                                echo "<th>Employee Number<div class='ascending'></div></th>";
-                            }
-                            else if($order == 'DESC' && $orderby == 'emp_no')
-                            {
-                                echo "<th>Employee Number<div class='descending'></div></th>";
-                            }
-                            else
-                            {
-                                echo "<th>Employee Number</th>";
-                            }
-
-                            if($order == 'ASC' && $orderby == 'salary')
-                            {
-                                echo "<th>Salary<div class='ascending'></div></th>";
-                            }
-                            else if($order == 'DESC' && $orderby == 'salary')
-                            {
-                                echo "<th>Salary<div class='descending'></div></th>";
-                            }
-                            else
-                            {
-                                echo "<th>Salary</th>";
-                            }
-
-                            if($order == 'ASC' && $orderby == 'from_date')
-                            {
-                                echo "<th>From Date<div class='ascending'></div></th>";
-                            }
-                            else if($order == 'DESC' && $orderby == 'from_date')
-                            {
-                                echo "<th>From Date<div class='descending'></div></th>";
-                            }
-                            else
-                            {
-                                echo "<th>From Date</th>";
-                            }
-
-                            if($order == 'ASC' && $orderby == 'to_date')
-                            {
-                                echo "<th>To Date<div class='ascending'></div></th>";
-                            }
-                            else if($order == 'DESC' && $orderby == 'to_date')
-                            {
-                                echo "<th>To Date<div class='descending'></div></th>";
-                            }
-                            else
-                            {
-                                echo "<th>To Date</th>";
-                            }
-
-                            echo "</tr>";
-                            while($row = $result->fetch_assoc())
-                            {
-                                echo "<tr><td>" . $i . "</td><td>" . $row['emp_no'] . "</td><td>" . 
-                                $row['salary'] . "</td><td>" . $row['from_date'] . 
-                                "</td><td>" . $row['to_date'] . "</td></tr>";
-                                $i++;
-                                if(isset($limit) && ($i > $limit))
+                                if($data['totalrows'] > $serial_number)
                                 {
-                                    break;
+                                    $data['totalrows'] = $data['totalrows'] - $serial_number;
+                                    $i = $serial_number + $i; // $i variable is serial number of the record in table in web browser
+                                }
+                                else
+                                {
+                                    $data['totalrows'] = 0;
+                                    $data['status'] = 'error';
+                                    $data['error'] = "<tr><td style='color:red;'>No record found!</td></tr>";
+                                    $data = json_encode($data);
+                                    echo $data;
+                                    exit();
+                                }
+                            }
+                            else if(isset($serial_number) && $serial_number_operator == '<')
+                            {
+                                if($data['totalrows'] > $serial_number)
+                                {
+                                    $data['totalrows'] = $serial_number;
+                                    $limit = $serial_number;
                                 }
                             }
 
-                            $data["pagedata"] = ob_get_contents(); // Get contents of output buffer
-                            ob_end_clean(); // Empty and End the output buffer
-                            $data['status'] = 'success';
-                            $jsonData = json_encode($data);
-                            echo $jsonData;
-                        }                        
+                            if($data['totalrows'] > 0)
+                            {
+                                // $start variable is index of record
+                                $start = $i - 1;
+
+                                $sql .= " LIMIT $start, 10";
+
+                                try
+                                {
+                                    $result = $conn->query($sql);
+
+                                    if(!$result)
+                                    {
+                                        throw new Exception("Something Went Wrong. Please try again later.");
+                                    }
+                                    else
+                                    {
+                                        if($result->num_rows > 0)
+                                        {
+                                            ob_start(); // Output buffering Starts 
+                                            echo "<tr>";
+                                            echo "<th>S.No.</th>";
+                                            if($order == 'ASC' && $orderby == 'emp_no')
+                                            {
+                                                echo "<th>Employee Number<div class='ascending'></div></th>";
+                                            }
+                                            else if($order == 'DESC' && $orderby == 'emp_no')
+                                            {
+                                                echo "<th>Employee Number<div class='descending'></div></th>";
+                                            }
+                                            else
+                                            {
+                                                echo "<th>Employee Number</th>";
+                                            }
+
+                                            if($order == 'ASC' && $orderby == 'salary')
+                                            {
+                                                echo "<th>Salary<div class='ascending'></div></th>";
+                                            }
+                                            else if($order == 'DESC' && $orderby == 'salary')
+                                            {
+                                                echo "<th>Salary<div class='descending'></div></th>";
+                                            }
+                                            else
+                                            {
+                                                echo "<th>Salary</th>";
+                                            }
+
+                                            if($order == 'ASC' && $orderby == 'from_date')
+                                            {
+                                                echo "<th>From Date<div class='ascending'></div></th>";
+                                            }
+                                            else if($order == 'DESC' && $orderby == 'from_date')
+                                            {
+                                                echo "<th>From Date<div class='descending'></div></th>";
+                                            }
+                                            else
+                                            {
+                                                echo "<th>From Date</th>";
+                                            }
+
+                                            if($order == 'ASC' && $orderby == 'to_date')
+                                            {
+                                                echo "<th>To Date<div class='ascending'></div></th>";
+                                            }
+                                            else if($order == 'DESC' && $orderby == 'to_date')
+                                            {
+                                                echo "<th>To Date<div class='descending'></div></th>";
+                                            }
+                                            else
+                                            {
+                                                echo "<th>To Date</th>";
+                                            }
+
+                                            echo "</tr>";
+                                            while($row = $result->fetch_assoc())
+                                            {
+                                                echo "<tr><td>" . $i . "</td><td>" . $row['emp_no'] . "</td><td>" . 
+                                                $row['salary'] . "</td><td>" . $row['from_date'] . 
+                                                "</td><td>" . $row['to_date'] . "</td></tr>";
+                                                $i++;
+                                                if(isset($limit) && ($i > $limit))
+                                                {
+                                                    break;
+                                                }
+                                            }
+
+                                            $data["pagedata"] = ob_get_contents(); // Get contents of output buffer
+                                            ob_end_clean(); // Empty and End the output buffer
+                                            $data['status'] = 'success';
+                                            $jsonData = json_encode($data);
+                                            echo $jsonData;
+                                        }
+                                    }   
+                                }
+                                catch(Exception $e)
+                                {
+                                    $data['status'] = 'error';
+                                    $data['error'] = "<tr><td style='color:red;'>Something Went Wrong. Please try again later.</td></tr>";
+                                    $data = json_encode($data);
+                                    header('Content-Type:application/json');
+                                    echo $data;
+                                    exit();
+                                }        
+                            }
+                            else
+                            {
+                                $data['status'] = 'error';
+                                $data['error'] = "<tr><td style='color:red;'>No record found!</td></tr>";
+                                $data = json_encode($data);
+                                echo $data;
+                            }
+                        }
                     }
-                    else
+                    catch(Exception $e)
                     {
                         $data['status'] = 'error';
-                        $data['error'] = "<p style='color:red;'>No record found!</p>";
+                        $data['error'] = "<tr><td style='color:red;'>Unable to fetch data from salaries table.</td></tr>";
                         $data = json_encode($data);
+                        header('Content-Type:application/json');
                         echo $data;
+                        exit();
                     }
                 }
             }
@@ -400,50 +466,118 @@ try
         else
         {
             $sql = "SELECT COUNT(*) AS totalrows FROM salaries";
-            $result = $conn->query($sql);
-
-            if($result->num_rows > 0)
+            try
             {
-                $row = $result->fetch_assoc();
-                $data['totalrows'] = $row['totalrows'];
-            }
-
-            $page = $_GET['page'] ? $_GET['page'] : 1;
-            $i = (($page - 1) * 10) + 1; // Serial Number, is 1 for page 1, 11 for page 2 and so on.
-            // $start variable is the index of record of salaries table, 0 for 1st record, 1 for 2nd and so on.
-            $start = $i - 1;
-            // Fetch first 10 records starting from index $start
-            $sql = "SELECT * FROM salaries LIMIT $start, 10";
-
-            $result = $conn->query($sql);
-
-            if($result->num_rows > 0)
-            {
-                ob_start(); // Output buffering Starts 
-                echo "<tr><th>S.No.</th><th>Employee Number<div class='ascending'></div></th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
-                while($row = $result->fetch_assoc())
+                $result = $conn->query($sql);
+                if(!$result)
                 {
-                    echo "<tr><td>" . $i . "</td><td>" . $row['emp_no'] . "</td><td>" . 
-                    $row['salary'] . "</td><td>" . $row['from_date'] . 
-                    "</td><td>" . $row['to_date'] . "</td></tr>";
-                    $i++;
+                    throw new Exception("Something Went Wrong. Please try again later.");
                 }
+                else
+                {   
+                    if($result->num_rows > 0)
+                    {
+                        $row = $result->fetch_assoc();
+                        $data['totalrows'] = $row['totalrows'];
+                        
+                        try
+                        {
+                            // If $_GET['page'] exists and is not null, then $page = $_GET['page'] else $page = 1
+                            $page = $_GET['page'] ?? 1;
+                            $page = test_input($page);
+                            
+                            if($page < 0 || $page > 2844047)
+                            {
+                                throw new Exception("Page Number must be between 1-2844047!");
+                            }
+                            else
+                            {
+                                $i = (($page - 1) * 10) + 1; // Serial Number, is 1 for page 1, 11 for page 2 and so on.
+                                // $start variable is the index of record of salaries table, 0 for 1st record, 1 for 2nd and so on.
+                                $start = $i - 1;
+                                // Fetch first 10 records starting from index $start
+                                $sql = "SELECT * FROM salaries LIMIT $start, 10";
 
-                $data['pagedata'] = ob_get_contents();
-                ob_end_clean();
+                                try
+                                {
+                                    $result = $conn->query($sql);
+                                    if(!$result)
+                                    {
+                                        throw new Exception("Unable to fetch data from salaries table.");
+                                    }
+                                    else
+                                    {
+                                        if($result->num_rows > 0)
+                                        {
+                                            ob_start(); // Output buffering Starts 
+                                            echo "<tr><th>S.No.</th><th>Employee Number<div class='ascending'></div></th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
+                                            while($row = $result->fetch_assoc())
+                                            {
+                                                echo "<tr><td>" . $i . "</td><td>" . $row['emp_no'] . "</td><td>" . 
+                                                $row['salary'] . "</td><td>" . $row['from_date'] . 
+                                                "</td><td>" . $row['to_date'] . "</td></tr>";
+                                                $i++;
+                                            }
 
-                $data['status'] = 'success';
-                $jsonData = json_encode($data);
-                echo $jsonData;
-            }            
+                                            $data['pagedata'] = ob_get_contents();
+                                            ob_end_clean();
+
+                                            $data['status'] = 'success';
+                                            $jsonData = json_encode($data);
+                                            echo $jsonData;
+                                        }
+                                    }
+                                }
+                                catch(Exception $e)
+                                {
+                                    $data['status'] = 'error';
+                                    $data['error'] = "<tr><td style='color:red;'>Unable to fetch data from salaries table.</td></tr>";
+                                    $data = json_encode($data);
+                                    header('Content-Type:application/json');
+                                    echo $data;
+                                    exit();
+                                }
+                            }
+                        }
+                        catch(Exception $e)
+                        {
+                            $data['status'] = 'error';
+                            $data['error'] = "<tr><td style='color:red;'>Page Number must be between 1-2844047!</td></tr>";
+                            $data = json_encode($data);
+                            header('Content-Type:application/json');
+                            echo $data;
+                            exit();
+                        }
+                    }
+                    else
+                    {
+                        $data['status'] = 'error';
+                        $data['error'] = "<tr><td style='color:red;'>No data exist in salaries table.</td></tr>";
+                        $data = json_encode($data);
+                        header('Content-Type:application/json');
+                        echo $data;
+                        exit();
+                    }
+                }
+            }
+            catch(Exception $e)
+            {
+                $data['status'] = 'error';
+                $data['error'] = "<tr><td style='color:red;'>Something Went Wrong. Please try again later.</td></tr>";
+                $data = json_encode($data);
+                header('Content-Type:application/json');
+                echo $data;
+                exit();
+            }
         }
     }
 }
 catch(Exception $e)
 {
     $data['status'] = 'error';
-    $data['error'] = "<p style='color:red;'>Database Connection Failed!</p>";
+    $data['error'] = "<tr><td style='color:red;'>Database Connection Failed!</td></tr>";
     $data = json_encode($data);
+    header('Content-Type:application/json');
     echo $data;
 }
 ?>

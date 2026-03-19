@@ -44,7 +44,7 @@ function left()
     {
         preloader.style.display = "block";
         // Decrement the value of number type input element by 1, and assign it to page.value
-        page.value = Number(page.value) - 1;
+        page.value = Math.floor(Number(page.value)) - 1;
         // If Search happens through search box by clicking on the 'Search Data' button and SearchData != ""
         if(isSearchActive == 1)
         {
@@ -67,7 +67,7 @@ function right()
     {
         preloader.style.display = "block";
         // Increment the value of page.value by 1, and assign it to page.value 
-        page.value = Number(page.value) + 1;
+        page.value = Math.floor(Number(page.value)) + 1;
         // If Search happens through search box by clicking on the 'Search Data' button and SearchData != ""
         if(isSearchActive == 1)
         {
@@ -84,11 +84,13 @@ function right()
 
 /* This change event listener is on number type input element with id='page' and it calls the getdata() function whenever a page number is entered manually in the input element. */
 page.addEventListener("change", function() {
+    // Display preloader 
     preloader.style.display = "block";
+
     if(Number(page.value) > Number(max.innerHTML))
     {
         // If entered value is greater than max.innerHTML, then it is set to max.innerHTML value
-        page.value = Number(max.innerHTML);
+        page.value = Math.floor(Number(max.innerHTML));
         // An alert message is shown in web browser.
         alert('Page number cannot be more than ' + max.innerHTML);        
     }
@@ -98,6 +100,11 @@ page.addEventListener("change", function() {
         page.value = 1;
         // An alert message is shown in web browser.
         alert('Page number cannot be less than 1');
+    }
+    else
+    {
+        // If the entered value is greater than or equal to 1 and less than or equal to max.innerHTML
+        page.value = Math.floor(Number(page.value));
     }
 
     if(isSearchActive == 1)
@@ -117,7 +124,7 @@ page.addEventListener("change", function() {
 function getdata(isSearchActive = 0, pageNumber = 1, SearchData = "")
 {
     var xhttp = new XMLHttpRequest();
-    
+    /*
     if(Number(page.value) > Number(max.innerHTML))
     {
         // If provided pageNumber value is greater than max.innerHTML, then pageNumber value = max.innerHTML.
@@ -131,9 +138,9 @@ function getdata(isSearchActive = 0, pageNumber = 1, SearchData = "")
     else
     {
         // If provided pageNumber value is between 1 and max.innerHTML, then pageNumber = page.value.
-        pageNumber = page.value;
+        pageNumber = Math.floor(Number(page.value));
     }
-
+    */
     xhttp.onload = function() {
         //console.log(this.responseText);
         var responseData = JSON.parse(this.responseText);
@@ -195,6 +202,7 @@ function closefilter()
 /* This function searchData() is attached with the 'Search Data' button in Search Box. It gets parameters value, sanitize them, validate them, and put those values in a query string variable named SearchData and provide it as an argument to getdata(). */
 function searchData()
 {
+    // Display preloader 
     preloader.style.display = "block";
 
     // page.value is set to 1 if it is not 1.
@@ -233,7 +241,7 @@ function searchData()
             return;
         }
     }
-    
+
     /* Input type number element's value salary is trimmed and assigned to salary. */
     let salary = document.getElementById("salary").value.trim();
     if(salary != "")
@@ -290,7 +298,7 @@ function searchData()
 
             /* Although, there is no 'serial number' field exists in salaries table. When these two elements' values are set, then the corresponding single record is fetched from salaries table regardless of whether the order was ascending or descending. */
             SearchData += "serial_number_operator=" + serial_number_operator + 
-            "&sno=" + serialNumber;
+            "&sno=" + Math.floor(Number(serialNumber));
             //console.log(SearchData);
 
             // Encode the SearchData using encodeURIComponent() because SearchData has to traverse between Vanilla JS and PHP
@@ -304,21 +312,21 @@ function searchData()
         {
             /* If serialNumber is not an empty string, and if serial_number_operator is either < or >, then append them to SearchData string. */
             SearchData += "serial_number_operator=" + serial_number_operator + 
-            "&sno=" + serialNumber;
+            "&sno=" + Math.floor(Number(serialNumber));
         }
 
         if(employeeNumber != '')
         {
             /* If employeeNumber is not an empty string, then append it and its employee_number_operator to SearchData string. */
             SearchData += "&employee_number_operator=" + employee_number_operator + 
-            "&eno=" + employeeNumber;
+            "&eno=" + Math.floor(Number(employeeNumber));
         }
 
         if(salary != '')
         {
             /* If salary is not an empty string, then append it and its salary_operator to SearchData string. */
             SearchData += "&salary_operator=" + salary_operator + 
-            "&sal=" + salary;
+            "&sal=" + Math.floor(Number(salary));
         }
 
         if(from_date != '')
