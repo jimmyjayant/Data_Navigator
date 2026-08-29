@@ -1,23 +1,276 @@
-This is a Pagination Project 1.
-It is built using HTML5, CSS3, Vanilla JS, AJAX, PHP 8.0+, MySQL Database, XAMPP, Git.
-I have built this project by studying how to create a pagination script in php from YouTube Channel 'Programming with Vishal':- 
-https://youtu.be/t0gBYc7QEU8?si=2dyHmRpu8lAu4JME
-For sample database to show the pagination feature, I have used the below database from GitHub:-
-https://github.com/datacharmer/test_db
-Instructions for importing the employees database to the mysql server:-
-1. Assuming that on windows operating system, you have XAMPP installed.
-2. Open the localhost/phpmyadmin in web browser.
-3. Create a database by the name 'employees'.
-4. Now, go to the above mentioned github repository and click on green Code button and choose 'Download ZIP' from the menu.
-5. Extract that zip folder.
-6. Now, Press Win + R.
-7. Type cmd and press Enter.
-8. Navigate to your test_db-master folder via cmd.
-9. Run the following command:-
-C:\xampp\mysql\bin\mysql -u root < employees.sql
-10. This may take a few minutes. If it finished without errors, then the import is successful.
-11. Now, go to the employees database in localhost/phpmyadmin. And you have the tables like 'current_dept_emp', 'departments', 'dept_emp', 'employees', 'salaries', etc.
+Data Navigator Project
 
-Also, make sure that the project is being run from the server like XAMPP.
-Please start both the apache server and mysql server before accessing this project website.
-You can also use other alternatives also. But the database server must be mysql server.
+A simple PHP Pagination Project built using HTML5, CSS3, Vanilla JavaScript, AJAX, PHP 8.0+, MySQL, XAMPP, and Git.
+
+The main purpose of this project is to demonstrate how pagination can be implemented in PHP with data retrieved from a MySQL database. AJAX is used to load pagination results dynamically without requiring a full-page refresh.
+
+🛠️ Technologies Used
+HTML5 – Structure of the web pages
+CSS3 – Styling and layout
+Vanilla JavaScript – Client-side functionality
+AJAX – Asynchronous data loading
+PHP 8.0+ – Server-side programming and pagination logic
+MySQL – Database management
+XAMPP – Local development environment
+Git – Version control
+📚 Learning Resource
+
+I built this project while studying how to create a pagination script in PHP from the YouTube channel Programming with Vishal.
+
+Tutorial used for reference:
+
+How to Create Pagination in PHP – Programming with Vishal
+
+Note: This project is created for learning and practice purposes.
+
+🗄️ Sample Database
+
+To demonstrate the pagination functionality, this project uses the sample Employees Database from the following GitHub repository:
+
+datacharmer/test_db – Employees Database
+
+The database contains sample employee-related data and tables such as:
+
+employees
+departments
+dept_emp
+dept_manager
+salaries
+titles
+current_dept_emp
+current_dept_manager
+💻 Requirements
+
+Before running the project, make sure you have the following installed:
+
+Windows OS (instructions below are based on Windows)
+XAMPP
+PHP 8.0 or higher
+MySQL
+A web browser
+Git (optional, if you clone the project using Git)
+
+Important: The project must be executed through a web server such as XAMPP. Do not open the PHP files directly from the file system.
+
+🚀 Installation & Setup
+1. Install XAMPP
+
+Download and install XAMPP if it is not already installed on your system.
+
+After installation, open the XAMPP Control Panel.
+
+2. Start Apache and MySQL
+
+Start the following services from the XAMPP Control Panel:
+
+Apache
+MySQL
+
+Both services should be running before accessing the project.
+
+3. Create the employees Database
+
+Open your browser and navigate to:
+
+http://localhost/phpmyadmin
+
+
+Create a new database named:
+
+employees
+
+4. Download the Sample Database
+
+Go to the following GitHub repository:
+
+https://github.com/datacharmer/test_db
+
+Click the green Code button and select:
+
+Download ZIP
+
+
+Extract the downloaded ZIP file.
+
+After extraction, you should have a folder similar to:
+
+test_db-master
+
+
+The folder contains the SQL file required to import the Employees Database.
+
+5. Import the Employees Database
+
+Open the Windows Command Prompt:
+
+Press Win + R
+Type:
+cmd
+
+Press Enter
+Navigate to the extracted test_db-master folder.
+
+Then run the following command:
+
+C:\xampp\mysql\bin\mysql -u root < employees.sql
+
+
+If your XAMPP installation is located somewhere else, update the path to the mysql.exe executable accordingly.
+
+The import process may take a few minutes.
+
+If the command finishes without displaying any errors, the database import should be successful.
+
+6. Verify the Database
+
+Go back to:
+
+http://localhost/phpmyadmin
+
+
+Select the employees database.
+
+You should now see tables similar to:
+
+current_dept_emp
+current_dept_manager
+departments
+dept_emp
+dept_manager
+employees
+salaries
+titles
+
+
+If these tables are present, the sample database has been imported successfully.
+
+📂 Project Setup
+
+Copy or clone this project into the XAMPP web root directory:
+
+C:\xampp\htdocs\
+
+
+For example:
+
+C:\xampp\htdocs\Data_Navigator\
+
+
+If you are using Git, you can clone the repository directly into the htdocs directory.
+
+After placing the project there, make sure the PHP files and project folders are located inside the XAMPP web root.
+
+▶️ Running the Project
+
+Make sure that both Apache and MySQL are running in XAMPP.
+
+Then open your browser and navigate to the project URL:
+
+http://localhost/Data_Navigator/
+
+
+Replace Data_Navigator with the actual name of your project folder if it is different.
+
+The project should now load and display the employee data with pagination functionality.
+
+⚙️ How It Works
+
+The project demonstrates pagination using the following general flow:
+
+Browser
+   │
+   ▼
+HTML / CSS / JavaScript
+   │
+   ▼
+AJAX Request
+   │
+   ▼
+PHP Pagination Script
+   │
+   ▼
+MySQL Database
+   │
+   ▼
+Employee Records
+   │
+   ▼
+AJAX Response
+   │
+   ▼
+Updated Data on Web Page
+
+
+Instead of loading all records at once, the application retrieves a limited number of records for each page.
+
+When the user selects another page, an AJAX request is sent to the PHP backend, which retrieves the corresponding records from MySQL and returns the results to the browser.
+
+🔑 Database Configuration
+
+Make sure the database connection settings in the PHP project match your local MySQL configuration.
+
+A typical XAMPP setup may use:
+
+Host: localhost
+Username: root
+Password: 
+Database: employees
+
+
+If you have configured a MySQL password or changed the default MySQL settings, update the project's database connection accordingly.
+
+⚠️ Important Notes
+Apache must be running before accessing the PHP project.
+MySQL must be running because the project retrieves data from the MySQL database.
+The project should be accessed through localhost, not by opening PHP files directly.
+The database name should be employees unless you modify the project's database configuration.
+The MySQL import command may take a few minutes because the sample database contains a significant amount of data.
+Make sure the path to XAMPP's MySQL executable is correct when importing the database.
+The instructions above assume that XAMPP is installed at:
+C:\xampp\
+
+🔄 Alternative Server Environments
+
+Although this project is demonstrated using XAMPP, you can use other local development environments or web servers as well.
+
+However, the project requires:
+
+PHP 8.0+
+A web server capable of running PHP
+A MySQL database server
+
+The database server must be MySQL-compatible with the project's database configuration.
+
+🎯 Project Purpose
+
+This project was created primarily for learning and practicing:
+
+PHP pagination
+MySQL database queries
+AJAX requests
+JavaScript DOM manipulation
+PHP and MySQL integration
+Working with large datasets
+Running PHP projects using XAMPP
+Using Git for version control
+🙏 Credits & References
+Pagination Tutorial
+
+Programming with Vishal
+
+https://youtu.be/t0gBYc7QEU8?si=2dyHmRpu8lAu4JME
+
+Sample Database
+
+datacharmer/test_db – Employees Database
+
+https://github.com/datacharmer/test_db
+
+The Employees Database is used as sample data to demonstrate the pagination functionality of this project.
+
+📄 License
+
+This project is intended primarily for educational and learning purposes.
+
+Please refer to the original test_db repository
+ for the licensing terms and attribution requirements of the sample Employees Database.
