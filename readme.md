@@ -1,8 +1,10 @@
 Data Navigator Project
 
-A simple PHP Pagination Project built using HTML5, CSS3, Vanilla JavaScript, AJAX, PHP 8.0+, MySQL, XAMPP, and Git.
+A simple PHP Project built using HTML5, CSS3, Vanilla JavaScript, AJAX, PHP 8.0+, MySQL, XAMPP, and Git.
 
 The main purpose of this project is to demonstrate how pagination can be implemented in PHP with data retrieved from a MySQL database. AJAX is used to load pagination results dynamically without requiring a full-page refresh.
+
+It also features sorting, searching and filtering of databases with pagination to the user.
 
 🛠️ Technologies Used
 HTML5 – Structure of the web pages
@@ -25,7 +27,7 @@ Note: This project is created for learning and practice purposes.
 
 🗄️ Sample Database
 
-To demonstrate the pagination functionality, this project uses the sample Employees Database from the following GitHub repository:
+To demonstrate the functionality, this project uses the sample Employees Database from the following GitHub repository:
 
 datacharmer/test_db – Employees Database
 
@@ -246,6 +248,9 @@ The database server must be MySQL-compatible with the project's database configu
 This project was created primarily for learning and practicing:
 
 PHP pagination
+Sorting of Data
+Searching of Data
+Filtering of Data
 MySQL database queries
 AJAX requests
 JavaScript DOM manipulation
@@ -266,7 +271,7 @@ datacharmer/test_db – Employees Database
 
 https://github.com/datacharmer/test_db
 
-The Employees Database is used as sample data to demonstrate the pagination functionality of this project.
+The Employees Database is used as sample data to demonstrate various functionalities of this project.
 
 📄 License
 
