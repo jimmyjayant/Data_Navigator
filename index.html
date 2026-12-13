@@ -6,7 +6,7 @@
         <meta name="author" content="Jimmy Jayant">
         <meta name="description" content="This website is built in html5, css3, vanilla js, php 8.0+, ajax, mysql database. It displays the searching, sorting, filtering and pagination features to show the database. ">
         <title>Data Navigator</title>
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
         <div class="header">
@@ -171,7 +171,7 @@
                     </div>
 
                     <!-- The Search Data button is used to search the records in salaries table according to data provided in above elements. -->
-                    <button type="button" onclick="searchData()">Search Data</button>
+                    <button type="button" id="SearchDataBtn">Search Data</button>
 
                     <!-- The Reset Data button is used to reset the above elements in search box to their default value. -->
                     <button type="button" onclick="resetData()">Reset Data</button>
@@ -193,13 +193,13 @@
             <!-- The div element with id='pagination' has three elements, that is, < button, input type number element, and > button. -->
             <div id="pagination">
                 <!-- The < button is used to view the previous records of the data in form of table. -->
-                <button type="button" onclick="left()">&lt;</button>
+                <button type="button" id="leftBtn">&lt;</button>
 
                 <!-- The input type number element is used to manually enter and jump to a specific page to show its respective records in form of a table. -->
                 <input type="number" id="page" value="1" step="1" min="1">
 
                 <!-- The > button is used to view the next records of the data in form of table. -->
-                <button type="button" onclick="right()">&gt;</button>
+                <button type="button" id="rightBtn">&gt;</button>
             </div>
         </div>
         
@@ -210,6 +210,10 @@
             All rights reserved.
         </div>
         <!-- The script element references a client-side external script file 'script.js'. It loads that external JS file. -->
-        <script src="script.js"></script>
+        <script src="js/script.js" type="module"></script>
+        <script src="js/showSearchDiv.js"></script>
+        <script src="js/closeFilter.js"></script>
+        <script src="js/resetData.js"></script>
+        <script src="js/searchData.js" type="module"></script>
     </body>
 </html>
