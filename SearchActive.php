@@ -191,58 +191,14 @@ if(isset($_GET['SearchData']) && $_GET['SearchData'] != "")
                 // If error fetching data from salaries table, then throw an error
                 throw new Exception("Unable to fetch data from salaries table.");
             }
-            else
-            {
-                // If query to salaries table returns a row
-                if($result->num_rows > 0)
-                {
-                    // Output buffering Starts
-                    ob_start();
-                    // Data will be sent to the web browser in form of a table having 5 columns and 1 row
-                    echo "<tr><th>S.No.</th><th>Employee Number</th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
-                    $row = $result->fetch_assoc();
-
-                    echo "<tr><td>" . $serial_number . "</td><td>" . $row['emp_no'] . "</td><td>" . 
-                    $row['salary'] . "</td><td>" . $row['from_date'] . 
-                    "</td><td>" . $row['to_date'] . "</td></tr>";
-                    
-                    // Get contents of output buffer
-                    $data['pagedata'] = ob_get_contents();
-                    // Empty and End the output buffer
-                    ob_end_clean();
-                    $data['status'] = 'success';
-                    $data['totalrows'] = 1;
-                    /* $data associative array will have 3 named keys, status, totalrows and pagedata
-                    And it will be converted to json format before sending it to web browser to be parsed by vanilla js */
-                    // Convert the data to json format
-                    $data = json_encode($data);
-                    // Tell the client that the response is JSON
-                    header('Content-Type:application/json');
-                    // output data to client
-                    echo $data;
-                }
-                else
-                {
-                    // If query is unsuccessful or there is an error
-                    $data['status'] = 'error';
-                    // error message
-                    $data['error'] = "<tr><td style='color:red;'>No record found!</td></tr>";
-                    /* $data associative array will have 2 named keys, status and error. And it will be converted to json format before sending it to web browser to be parsed further by vanilla js. */
-                    // Convert the data to json format
-                    $data = json_encode($data);
-                    // Tell the client that the response is JSON
-                    header('Content-Type:application/json');
-                    // Output data to client
-                    echo $data;
-                }
-            }
         }
         catch(Exception $e)
         {
             // If an exception is thrown in try block, then it will be caught in catch block
             $data['status'] = 'error';
             // error message
-            $data['error'] = "<tr><td style='color:red;'>Unable to fetch data from salaries table.</td></tr>";
+            $data['error'] = 
+            "<tr><td style='color:red;'>" . $e->getMessage() . "</td></tr>";
             // Convert the data to json format
             $data = json_encode($data);
             // Set the HTTP response header to indicate that the output will be in JSON format
@@ -251,6 +207,51 @@ if(isset($_GET['SearchData']) && $_GET['SearchData'] != "")
             // Output data to client
             echo $data;
             // exit the php script
+            exit();
+        }
+            
+        // If query is unsuccessful or there is an error
+        if($result->num_rows == 0)
+        {
+            $data['status'] = 'error';
+            // error message
+            $data['error'] = "<tr><td style='color:red;'>No record found!</td></tr>";
+            /* $data associative array will have 2 named keys, status and error. And it will be converted to json format before sending it to web browser to be parsed further by vanilla js. */
+            // Convert the data to json format
+            $data = json_encode($data);
+            // Tell the client that the response is JSON
+            header('Content-Type:application/json');
+            // Output data to client
+            echo $data;
+            exit();
+        }
+        else
+        {
+            // If query to salaries table returns a row
+            // Output buffering Starts
+            ob_start();
+            // Data will be sent to the web browser in form of a table having 5 columns and 1 row
+            echo "<tr><th>S.No.</th><th>Employee Number</th><th>Salary</th><th>From Date</th><th>To Date</th></tr>";
+            $row = $result->fetch_assoc();
+
+            echo "<tr><td>" . $serial_number . "</td><td>" . $row['emp_no'] . "</td><td>" . 
+            $row['salary'] . "</td><td>" . $row['from_date'] . 
+            "</td><td>" . $row['to_date'] . "</td></tr>";
+            
+            // Get contents of output buffer
+            $data['pagedata'] = ob_get_contents();
+            // Empty and End the output buffer
+            ob_end_clean();
+            $data['status'] = 'success';
+            $data['totalrows'] = 1;
+            /* $data associative array will have 3 named keys, status, totalrows and pagedata
+            And it will be converted to json format before sending it to web browser to be parsed by vanilla js */
+            // Convert the data to json format
+            $data = json_encode($data);
+            // Tell the client that the response is JSON
+            header('Content-Type:application/json');
+            // output data to client
+            echo $data;
             exit();
         }
     }
@@ -353,226 +354,14 @@ if(isset($_GET['SearchData']) && $_GET['SearchData'] != "")
                 // If error executing the sql query, then throw an error
                 throw new Exception("Unable to fetch data from salaries table.");
             }
-            else
-            {
-                // Store total rows returned from sql query in $data variable
-                $data['totalrows'] = $result->num_rows;
-
-                /* This is the main part of pagination feature in website. It shows data in form of pages on a single webpage. The first page contains a table having 10 rows from record 1 to 10. And second page contains records from 11 to 20. */
-                /* Get page parameter from URL query if it exists and not null, otherwise 1 and assign it to page variable */
-                $page = $_GET['page'] ?? 1;
-                // Sanitize the page variable using testInput() function
-                $page = testInput($page);
-                // Serial Number, is 1 for page 1, 11 for page 2 and so on. $i is the serial number here
-                $i = (($page - 1) * 10) + 1;
-
-                // If serial number is provided in SearchData and serial number operator is equal to '>', then
-                if(isset($serial_number) && $serial_number_operator == '>')
-                {
-                    /* If total records returned by sql query is greater than serial number */
-                    if($data['totalrows'] > $serial_number)
-                    {
-                        // then subtract it from $data['totalrows'] variable
-                        $data['totalrows'] = $data['totalrows'] - $serial_number;
-                        // $i variable is serial number of the record in table in web browser
-                        /* If $i is 1 for page 1 and serial number is 5, then $i will be 6 and on page 1, first entry of table row will be 6 */
-                        $i = $serial_number + $i;
-                    }
-                    else
-                    {
-                        /* If total records returned by sql query is less than or equal to serial number */
-                        // then total rows will be 0, since rows greater than serial number will be returned.
-                        // serial number field does not exist in salaries table, but when shown in web browser, then table contains a field named serial number.
-                        $data['totalrows'] = 0;
-                        // error will be returned
-                        $data['status'] = 'error';
-                        // error message
-                        $data['error'] = "<tr><td style='color:red;'>No record found!</td></tr>";
-                        // convert data to json format
-                        $data = json_encode($data);
-                        // Tell the client that the response is JSON
-                        header('Content-Type:application/json');
-                        // Output data to client
-                        echo $data;
-                        // exit the php script
-                        exit();
-                    }
-                }
-                else if(isset($serial_number) && $serial_number_operator == '<')
-                {
-                    // If serial number is provided in SearchData and serial number operator is equal to '<'
-                    /* If total records returned by sql query is greater than serial number */
-                    if($data['totalrows'] > $serial_number)
-                    {
-                        // Then only records upto serial number will be returned
-                        $data['totalrows'] = $serial_number;
-                        // limit variable is used to halt the rows output process in while loop when serial number is equal to limit variable
-                        $limit = $serial_number;
-                    }
-                }
-
-                // If sql query containing SearchData parameters yields a result
-                if($data['totalrows'] > 0)
-                {
-                    // $start variable is index of record
-                    $start = $i - 1;
-                    // append this to sql query string to get only atmost 10 records starting from index $start
-                    $sql .= " LIMIT $start, 10";
-
-                    // try-catch block
-                    try
-                    {
-                        // Execute the sql query
-                        $result = $conn->query($sql);
-
-                        if(!$result)
-                        {
-                            // If error occurs, then throw an exception
-                            throw new Exception("Something Went Wrong. Please try again later.");
-                        }
-                        else
-                        {
-                            // If sql query execution is successful, then 
-                            if($result->num_rows > 0)
-                            {
-                                // Output buffering Starts
-                                ob_start();
-                                // Output data in form of a table
-                                echo "<tr>";
-                                echo "<th>S.No.</th>";
-                                /* If order is ascending and orderby is emp_no, then show a upside solid black triangle in Employee Number heading in table. */
-                                if($order == 'ASC' && $orderby == 'emp_no')
-                                {
-                                    echo "<th>Employee Number<div class='ascending'></div></th>";
-                                }
-                                else if($order == 'DESC' && $orderby == 'emp_no')
-                                {
-                                    /* If order is descending and orderby is emp_no, then show a downside solid black triangle in Employee Number heading in table. */
-                                    echo "<th>Employee Number<div class='descending'></div></th>";
-                                }
-                                else
-                                {
-                                    /* If orderby is not equal to emp_no, then output below. */
-                                    echo "<th>Employee Number</th>";
-                                }
-
-                                /* If order is ascending and orderby is salary, then show a upside solid black triangle in Salary heading in table. */
-                                if($order == 'ASC' && $orderby == 'salary')
-                                {
-                                    echo "<th>Salary<div class='ascending'></div></th>";
-                                }
-                                else if($order == 'DESC' && $orderby == 'salary')
-                                {
-                                    /* If order is descending and orderby is salary, then show a downside solid black triangle in Salary heading in table. */
-                                    echo "<th>Salary<div class='descending'></div></th>";
-                                }
-                                else
-                                {
-                                    /* If orderby is not equal to salary, then output below. */
-                                    echo "<th>Salary</th>";
-                                }
-
-                                /* If order is ascending and orderby is from_date, then show a upside solid black triangle in From Date heading in table. */
-                                if($order == 'ASC' && $orderby == 'from_date')
-                                {
-                                    echo "<th>From Date<div class='ascending'></div></th>";
-                                }
-                                else if($order == 'DESC' && $orderby == 'from_date')
-                                {
-                                    /* If order is descending and orderby is from_date, then show a downside solid black triangle in From Date heading in table. */
-                                    echo "<th>From Date<div class='descending'></div></th>";
-                                }
-                                else
-                                {
-                                    /* If orderby is not equal to from_date, then output below. */
-                                    echo "<th>From Date</th>";
-                                }
-
-                                /* If order is ascending and orderby is to_date, then show a upside solid black triangle in To Date heading in table. */
-                                if($order == 'ASC' && $orderby == 'to_date')
-                                {
-                                    echo "<th>To Date<div class='ascending'></div></th>";
-                                }
-                                else if($order == 'DESC' && $orderby == 'to_date')
-                                {
-                                    /* If order is descending and orderby is to_date, then show a downside solid black triangle in To Date heading in table. */
-                                    echo "<th>To Date<div class='descending'></div></th>";
-                                }
-                                else
-                                {
-                                    /* If orderby is not equal to to_date, then output below. */
-                                    echo "<th>To Date</th>";
-                                }
-
-                                echo "</tr>";
-                                while($row = $result->fetch_assoc())
-                                {
-                                    // Output row
-                                    echo "<tr><td>" . $i . "</td><td>" . $row['emp_no'] . "</td><td>" . 
-                                    $row['salary'] . "</td><td>" . $row['from_date'] . 
-                                    "</td><td>" . $row['to_date'] . "</td></tr>";
-                                    // increment the serial number of row
-                                    $i++;
-                                    // If limit variable exists and serial number greater than limit variable, then
-                                    if(isset($limit) && ($i > $limit))
-                                    {
-                                        // break the loop, that is, stop outputting row
-                                        break;
-                                    }
-                                }
-
-                                // Get contents of output buffer
-                                $data["pagedata"] = ob_get_contents();
-                                // Empty and End the output buffer
-                                ob_end_clean();
-                                // status is success
-                                $data['status'] = 'success';
-                                // Convert the data to json format
-                                $jsonData = json_encode($data);
-                                // Output data to client
-                                echo $jsonData;
-                            }
-                        }   
-                    }
-                    catch(Exception $e)
-                    {
-                        // If an exception is thrown in try block, then it will be caught in catch block
-                        // status is error
-                        $data['status'] = 'error';
-                        // error message
-                        $data['error'] = "<tr><td style='color:red;'>Something Went Wrong. Please try again later.</td></tr>";
-                        // Convert data to json format
-                        $data = json_encode($data);
-                        // Tell the client that the response is JSON
-                        header('Content-Type:application/json');
-                        // Output data to client
-                        echo $data;
-                        // exit the php script
-                        exit();
-                    }        
-                }
-                else
-                {
-                    // If sql quey containing SearchData parameters does not yield a result
-                    // status is error
-                    $data['status'] = 'error';
-                    // error message
-                    $data['error'] = "<tr><td style='color:red;'>No record found!</td></tr>";
-                    // Convert data to json format
-                    $data = json_encode($data);
-                    // Tell the client that the response is JSON
-                    header('Content-Type:application/json');
-                    // Output data to client
-                    echo $data;
-                }
-            }
         }
         catch(Exception $e)
         {
             // status is error
             $data['status'] = 'error';
             // error message
-            $data['error'] = "<tr><td style='color:red;'>Unable to fetch data from salaries table.</td></tr>";
+            $data['error'] = 
+            "<tr><td style='color:red;'>" . $e->getMessage() . "</td></tr>";
             // Convert data to json format
             $data = json_encode($data);
             // Tell the client that the response is JSON
@@ -580,6 +369,216 @@ if(isset($_GET['SearchData']) && $_GET['SearchData'] != "")
             // Output data to client
             echo $data;
             // exit the php script
+            exit();
+        }
+
+
+        // Store total rows returned from sql query in $data variable
+        $data['totalrows'] = $result->num_rows;
+
+        /* This is the main part of pagination feature in website. It shows data in form of pages on a single webpage. The first page contains a table having 10 rows from record 1 to 10. And second page contains records from 11 to 20. */
+        /* Get page parameter from URL query if it exists and not null, otherwise 1 and assign it to page variable */
+        $page = $_GET['page'] ?? 1;
+        // Sanitize the page variable using testInput() function
+        $page = testInput($page);
+        // Serial Number, is 1 for page 1, 11 for page 2 and so on. $i is the serial number here
+        $i = (($page - 1) * 10) + 1;
+
+        // If serial number is provided in SearchData and serial number operator is equal to '>', then
+        if(isset($serial_number) && $serial_number_operator == '>')
+        {
+            /* If total records returned by sql query is greater than serial number */
+            if($data['totalrows'] > $serial_number)
+            {
+                // then subtract it from $data['totalrows'] variable
+                $data['totalrows'] = $data['totalrows'] - $serial_number;
+                // $i variable is serial number of the record in table in web browser
+                /* If $i is 1 for page 1 and serial number is 5, then $i will be 6 and on page 1, first entry of table row will be 6 */
+                $i = $serial_number + $i;
+            }
+            else
+            {
+                /* If total records returned by sql query is less than or equal to serial number */
+                // then total rows will be 0, since rows greater than serial number will be returned.
+                // serial number field does not exist in salaries table, but when shown in web browser, then table contains a field named serial number.
+                $data['totalrows'] = 0;
+                // error will be returned
+                $data['status'] = 'error';
+                // error message
+                $data['error'] = "<tr><td style='color:red;'>No record found!</td></tr>";
+                // convert data to json format
+                $data = json_encode($data);
+                // Tell the client that the response is JSON
+                header('Content-Type:application/json');
+                // Output data to client
+                echo $data;
+                // exit the php script
+                exit();
+            }
+        }
+        else if(isset($serial_number) && $serial_number_operator == '<')
+        {
+            // If serial number is provided in SearchData and serial number operator is equal to '<'
+            /* If total records returned by sql query is greater than serial number */
+            if($data['totalrows'] > $serial_number)
+            {
+                // Then only records upto serial number will be returned
+                $data['totalrows'] = $serial_number;
+                // limit variable is used to halt the rows output process in while loop when serial number is equal to limit variable
+                $limit = $serial_number;
+            }
+        }
+
+        if($data['totalrows'] == 0)
+        {
+            // If sql quey containing SearchData parameters does not yield a result
+            // status is error
+            $data['status'] = 'error';
+            // error message
+            $data['error'] = "<tr><td style='color:red;'>No record found!</td></tr>";
+            // Convert data to json format
+            $data = json_encode($data);
+            // Tell the client that the response is JSON
+            header('Content-Type:application/json');
+            // Output data to client
+            echo $data;
+            exit();       
+        }
+
+        // If sql query containing SearchData parameters yields a result
+        // $start variable is index of record
+        $start = $i - 1;
+        // append this to sql query string to get only atmost 10 records starting from index $start
+        $sql .= " LIMIT $start, 10";
+
+        // try-catch block
+        try
+        {
+            // Execute the sql query
+            $result = $conn->query($sql);
+            if(!$result)
+            {
+                // If error occurs, then throw an exception
+                throw new Exception("Something Went Wrong. Please try again later.");
+            }
+        }
+        catch(Exception $e)
+        {
+            // If an exception is thrown in try block, then it will be caught in catch block
+            // status is error
+            $data['status'] = 'error';
+            // error message
+            $data['error'] = 
+            "<tr><td style='color:red;'>" . $e->getMessage() . "</td></tr>";
+            // Convert data to json format
+            $data = json_encode($data);
+            // Tell the client that the response is JSON
+            header('Content-Type:application/json');
+            // Output data to client
+            echo $data;
+            // exit the php script
+            exit();
+        }
+
+        // If sql query execution is successful, then 
+        if($result->num_rows > 0)
+        {
+            // Output buffering Starts
+            ob_start();
+            // Output data in form of a table
+            echo "<tr>";
+            echo "<th>S.No.</th>";
+            /* If order is ascending and orderby is emp_no, then show a upside solid black triangle in Employee Number heading in table. */
+            if($order == 'ASC' && $orderby == 'emp_no')
+            {
+                echo "<th>Employee Number<div class='ascending'></div></th>";
+            }
+            else if($order == 'DESC' && $orderby == 'emp_no')
+            {
+                /* If order is descending and orderby is emp_no, then show a downside solid black triangle in Employee Number heading in table. */
+                echo "<th>Employee Number<div class='descending'></div></th>";
+            }
+            else
+            {
+                /* If orderby is not equal to emp_no, then output below. */
+                echo "<th>Employee Number</th>";
+            }
+
+            /* If order is ascending and orderby is salary, then show a upside solid black triangle in Salary heading in table. */
+            if($order == 'ASC' && $orderby == 'salary')
+            {
+                echo "<th>Salary<div class='ascending'></div></th>";
+            }
+            else if($order == 'DESC' && $orderby == 'salary')
+            {
+                /* If order is descending and orderby is salary, then show a downside solid black triangle in Salary heading in table. */
+                echo "<th>Salary<div class='descending'></div></th>";
+            }
+            else
+            {
+                /* If orderby is not equal to salary, then output below. */
+                echo "<th>Salary</th>";
+            }
+
+            /* If order is ascending and orderby is from_date, then show a upside solid black triangle in From Date heading in table. */
+            if($order == 'ASC' && $orderby == 'from_date')
+            {
+                echo "<th>From Date<div class='ascending'></div></th>";
+            }
+            else if($order == 'DESC' && $orderby == 'from_date')
+            {
+                /* If order is descending and orderby is from_date, then show a downside solid black triangle in From Date heading in table. */
+                echo "<th>From Date<div class='descending'></div></th>";
+            }
+            else
+            {
+                /* If orderby is not equal to from_date, then output below. */
+                echo "<th>From Date</th>";
+            }
+
+            /* If order is ascending and orderby is to_date, then show a upside solid black triangle in To Date heading in table. */
+            if($order == 'ASC' && $orderby == 'to_date')
+            {
+                echo "<th>To Date<div class='ascending'></div></th>";
+            }
+            else if($order == 'DESC' && $orderby == 'to_date')
+            {
+                /* If order is descending and orderby is to_date, then show a downside solid black triangle in To Date heading in table. */
+                echo "<th>To Date<div class='descending'></div></th>";
+            }
+            else
+            {
+                /* If orderby is not equal to to_date, then output below. */
+                echo "<th>To Date</th>";
+            }
+
+            echo "</tr>";
+            while($row = $result->fetch_assoc())
+            {
+                // Output row
+                echo "<tr><td>" . $i . "</td><td>" . $row['emp_no'] . "</td><td>" . 
+                $row['salary'] . "</td><td>" . $row['from_date'] . 
+                "</td><td>" . $row['to_date'] . "</td></tr>";
+                // increment the serial number of row
+                $i++;
+                // If limit variable exists and serial number greater than limit variable, then
+                if(isset($limit) && ($i > $limit))
+                {
+                    // break the loop, that is, stop outputting row
+                    break;
+                }
+            }
+
+            // Get contents of output buffer
+            $data["pagedata"] = ob_get_contents();
+            // Empty and End the output buffer
+            ob_end_clean();
+            // status is success
+            $data['status'] = 'success';
+            // Convert the data to json format
+            $jsonData = json_encode($data);
+            // Output data to client
+            echo $jsonData;
             exit();
         }
     }
