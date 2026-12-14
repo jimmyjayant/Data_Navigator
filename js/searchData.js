@@ -1,5 +1,7 @@
 // Import functions from other js scripts
 import { getData } from "../js/getData.js";
+import { closefilter } from "../js/closeFilter.js";
+
 
 // Get the element with id='SearchDataBtn'
 var SearchDataBtn = document.getElementById("SearchDataBtn");
@@ -176,5 +178,8 @@ function searchData()
 }
 
 window.addEventListener("DOMContentLoaded", function() {
-    SearchDataBtn.addEventListener("click", searchData);
+    SearchDataBtn.addEventListener("click", function() {
+        searchData();
+        closefilter();
+    });
 });

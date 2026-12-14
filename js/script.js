@@ -1,6 +1,6 @@
 // Import functions from other js scripts
 import { getData } from "../js/getData.js";
-
+import { closefilter } from "../js/closeFilter.js";
 
 
 // Get element with id='preloader'
@@ -33,6 +33,11 @@ var leftBtn = document.getElementById("leftBtn");
 // Get the right button with id='rightBtn'
 var rightBtn = document.getElementById("rightBtn");
 
+// Get the element with id='searchIconBtn'
+var searchIconBtn = document.getElementById("searchIconBtn");
+
+// Get the element with id='closebutton'
+var closeBtn = document.getElementById("closebutton");
 
 
 // The below Event listener activates when the webpage loads.
@@ -104,6 +109,13 @@ function right()
 window.addEventListener("DOMContentLoaded", function() {
     leftBtn.addEventListener("click", left);
     rightBtn.addEventListener("click", right);
+
+    searchIconBtn.addEventListener("click", function() {
+        let searchDiv = document.getElementById("searchbox");
+        searchDiv.style.display = "block";
+    });
+
+    closeBtn.addEventListener("click", closefilter);
 });
 
 

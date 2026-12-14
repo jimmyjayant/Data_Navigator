@@ -15,10 +15,10 @@ body {
     display:flex;
     flex-direction:row;
     flex-wrap:nowrap;
+    background-color:#f1f1f1;
 }
 
 h1 {
-    background-color:#f1f1f1;
     margin:0;
     padding:1rem 0;
     flex:1;
@@ -43,12 +43,21 @@ h1 {
 .main {
     padding:1rem;
     flex:1;
+    position:relative;
 }
 
 
 /* The div element that contains the search button and the search box element */
 #searchbox {
+    display:none;
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:2;
     padding:1rem 0;
+    background:linear-gradient(to bottom, grey, lightgrey);
 }
 
 
@@ -60,12 +69,12 @@ h1 {
 
 /* Start of CSS of Search, Sort & Filter box */
 #filter {
-    display:none;
     margin:1rem auto;
     border:1px solid black;
     width:70%;
-    padding-bottom:1rem;
+    padding:1rem;
     position:relative;
+    background:linear-gradient(to bottom, #d3d3d3, #f1f1f1);
 }
 
 #filter div {
@@ -95,7 +104,11 @@ h1 {
 #closebutton {
     font-size:clamp(1rem, 1rem + 2vw, 2rem);
     position:absolute;
-    right:0;
+    right:1rem;
+}
+
+.formBtn:hover {
+    cursor:pointer;
 }
 /* End of the CSS of Search, Sort & Filter box */
 
@@ -210,6 +223,14 @@ h1 {
     text-align:center;
     padding:1rem 0;
     margin:0 1rem;
+}
+
+#leftBtn, #rightBtn {
+    cursor:pointer;
+}
+
+#leftBtn:hover, #rightBtn:hover {
+    border:2px solid black;
 }
 
 /* When number type input element has number that is beyond range */

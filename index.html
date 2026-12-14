@@ -13,7 +13,7 @@
             <!-- Main heading of the website. -->
             <h1>Data Navigator</h1>
             <div id="searchIcon">
-                <img src="images/search_btn.png" alt="Search Icon">
+                <img src="images/search_btn.png" id="searchIconBtn" alt="Search Icon">
             </div>
         </div>
 
@@ -21,12 +21,12 @@
             <!-- The div element with id='searchbox' contains both the Search button and the Search box. -->
             <div id="searchbox">
                 <!-- Search button used to show the search box. Upon clicking, the search button disappears and search box appears. -->
-                <button type="button" id="search_section" onclick="showSearchdiv()">Search</button>
+                <!-- <button type="button" id="search_section" onclick="showSearchdiv()">Search</button> -->
 
                 <!-- The div element with id='filter' contains the search box. -->
                 <div id="filter">
                     <!-- The close button which closes the search box and search button reappears. -->
-                    <button type="button" id="closebutton" onclick="closefilter()">&times;</button>
+                    <button type="button" id="closebutton">&times;</button>
 
                     <div>
                         <h3><u>Search, Sort & Filter</u></h3>
@@ -174,10 +174,10 @@
                     </div>
 
                     <!-- The Search Data button is used to search the records in salaries table according to data provided in above elements. -->
-                    <button type="button" id="SearchDataBtn">Search Data</button>
+                    <button type="button" id="SearchDataBtn" class="formBtn">Search Data</button>
 
                     <!-- The Reset Data button is used to reset the above elements in search box to their default value. -->
-                    <button type="button" onclick="resetData()">Reset Data</button>
+                    <button type="button" onclick="resetData()" class="formBtn">Reset Data</button>
                 </div>
             </div>
 
@@ -214,8 +214,6 @@
         </div>
         <!-- The script element references a client-side external script file 'script.js'. It loads that external JS file. -->
         <script src="js/script.js" type="module"></script>
-        <script src="js/showSearchDiv.js"></script>
-        <script src="js/closeFilter.js"></script>
         <script src="js/resetData.js"></script>
         <script src="js/searchData.js" type="module"></script>
     </body>
