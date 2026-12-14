@@ -11,15 +11,38 @@ body {
     min-height:100vh;
 }
 
-.main {
-    padding:1rem;
-    flex:1;
+.header {
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
 }
 
 h1 {
     background-color:#f1f1f1;
     margin:0;
     padding:1rem 0;
+    flex:1;
+    font-size:clamp(1rem, 5vw, 2rem);
+}
+
+#searchIcon {
+    padding:1rem;
+}
+
+#searchIcon:hover {
+    border:1px solid black;
+}
+
+#searchIcon img {
+    width:clamp(1rem, 3vw, 2rem);
+    height:clamp(1rem, 3vw, 2rem);
+    vertical-align:middle;
+    cursor:pointer;
+}
+
+.main {
+    padding:1rem;
+    flex:1;
 }
 
 
