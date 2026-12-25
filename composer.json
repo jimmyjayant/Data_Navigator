@@ -1,0 +1,15 @@
+{
+    "name": "jimmyjayant/datanavigator",
+    "autoload": {
+        "psr-4": {
+            "Jimmyjayant\\Datanavigator\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "JIMMY JAYANT",
+            "email": "113120690+jimmyjayant@users.noreply.github.com"
+        }
+    ],
+    "require": {}
+}
