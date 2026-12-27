@@ -1,15 +1,12 @@
 {
-    "name": "jimmyjayant/datanavigator",
     "autoload": {
         "psr-4": {
-            "Jimmyjayant\\Datanavigator\\": "src/"
+            "App\\": "app/"
         }
     },
-    "authors": [
-        {
-            "name": "JIMMY JAYANT",
-            "email": "113120690+jimmyjayant@users.noreply.github.com"
-        }
-    ],
-    "require": {}
+    "require": {
+        "guzzlehttp/psr7": "^3.7",
+        "league/route": "^7.0",
+        "httpsoft/http-emitter": "^1.1"
+    }
 }
