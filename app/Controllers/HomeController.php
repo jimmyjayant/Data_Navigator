@@ -13,7 +13,7 @@ class HomeController
     {
         ob_start();
 
-        require_once("../app/Views/index.html");
+        require_once(dirname(__DIR__) . "/Views/index.html");
 
         $content = ob_get_clean();
 
