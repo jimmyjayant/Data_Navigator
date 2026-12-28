@@ -1,6 +1,6 @@
 # Data Navigator
 
-A simple PHP project built using **HTML5, CSS3, Vanilla JavaScript, AJAX, PHP 8.0+, MySQL, XAMPP, and Git**.
+Hello Everyone, This is a **Data Navigator** project.
 
 The main purpose of this project is to demonstrate how **pagination** can be implemented in PHP with data retrieved from a MySQL database. AJAX is used to load pagination results dynamically without requiring a full-page refresh.
 
@@ -10,17 +10,19 @@ The project also demonstrates **sorting, searching, and filtering** of database 
 
 ## 🛠️ Technologies Used
 
-| Technology             | Purpose                                      |
-| ---------------------- | -------------------------------------------- |
-| **HTML5**              | Structure of the web pages                   |
-| **CSS3**               | Styling and layout                           |
-| **Vanilla JavaScript** | Client-side functionality                    |
-| **AJAX**               | Asynchronous data loading                    |
-| **PHP 8.0+**           | Server-side programming and pagination logic |
-| **MySQL**              | Database management                          |
-| **XAMPP**              | Local development environment                |
-| **Git**                | Version control                              |
-
+| Technology                   | Purpose                                      |
+| ---------------------------- | -------------------------------------------- |
+| **HTML5**                    | Structure of the web pages                   |
+| **CSS3**                     | Styling and layout                           |
+| **Vanilla JavaScript**       | Client-side functionality                    |
+| **AJAX**                     | Asynchronous data loading                    |
+| **PHP 8.0+**                 | Server-side programming and pagination logic |
+| **SQL**                      | Database queries                             |
+| **MySQL**                    | Database management                          |
+| **XAMPP**                    | Local development environment                |
+| **Git**                      | Version control                              |
+| **Custom PHP MVC Framework** | Application architecture                     |
+| **Composer**                 | Third-Party Packages                         |
 ---
 
 ## 📚 Learning Resource
@@ -63,19 +65,129 @@ The database contains sample employee-related data and tables such as:
 Before running the project, make sure you have the following installed:
 
 * Windows OS *(instructions below are based on Windows)*
-* XAMPP
+* XAMPP (Preferably 8.6.1)
 * PHP 8.0 or higher
+* Make sure the required PHP extensions are enabled in `php.ini`, including:
+    * `curl`
+    * `intl`
+    * `zip`
+    * `mbstring`
+
 * MySQL
 * A web browser
 * Git *(optional, if you clone the project using Git)*
+* Composer
+* Active Internet Connection — Preferably a broadband connection
+
 
 > **Important:** The project must be executed through a web server such as XAMPP. Do not open the PHP files directly from the file system.
 
 ---
 
+## Packages
+
+The following packages are used in custom mvc php framework during development:
+
+* guzzlehttp/psr7
+* league/route
+* httpsoft/http-emitter
+
+---
+
+
 # 🚀 Installation & Setup
 
-## 1. Install XAMPP
+Follow the steps below to run the Data Navigator application successfully on your local machine.
+
+## 1. Clone the Repository
+
+Clone the project from GitHub and place the project inside the XAMPP `htdocs` directory.
+
+For example:
+
+```text
+C:\xampp\htdocs\Data_Navigator
+```
+
+Then open the project using your preferred code editor, such as Visual Studio Code.
+
+---
+
+## 2. Configure XAMPP Apache httpd-vhosts.conf file
+
+Open the below file in text editor or vs code to add **datanavigator.com** as the virtual host.
+
+```text
+C:\xampp\apache\conf\extra\httpd-vhosts.conf
+```
+
+Add the below code at bottom of the file. Edit it according to the location of your cloned project folder.
+
+```text
+<VirtualHost *:80>
+    ServerName datanavigator.com
+    DocumentRoot "C:/xampp/htdocs/Data_Navigator/public/"
+    SetEnv APPLICATION_ENV "development"
+    <Directory "C:/xampp/htdocs/Data_Navigator/public/">
+        DirectoryIndex index.php
+        AllowOverride All
+        Order allow,deny
+        Allow from all
+    </Directory>
+</VirtualHost>
+```
+
+Change it according to the directory where your project is located.
+Because when the project folder is accessed via browser. Then all requests are forwarded to **public/index.php** file.
+
+This configuration ensures that requests are correctly routed through the application's front controller.
+
+Make sure the below line is uncommented (remove # in front of it) 
+
+```text
+Include conf/extra/httpd-vhosts.conf
+```
+
+in
+
+
+```text
+C:\xampp\apache\conf\httpd.conf
+```
+
+---
+
+## 3. Edit hosts file
+
+Open the file with administrative privileges located at below location:-
+
+
+```text
+C:\Windows\System32\drivers\etc\hosts
+```
+
+At the bottom of the file, add the following:- 
+
+```text
+127.0.0.1      localhost datanavigator.com 
+```
+
+And save the file.
+
+---
+
+## 4. Install All Required Dependencies
+
+Run the following command in terminal or git:
+
+```bash
+composer install
+```
+
+---
+
+
+## 5. Install XAMPP
 
 Download and install XAMPP if it is not already installed on your system.
 
@@ -83,7 +195,7 @@ After installation, open the **XAMPP Control Panel**.
 
 ---
 
-## 2. Start Apache and MySQL
+## 6. Start Apache and MySQL
 
 Start the following services from the XAMPP Control Panel:
 
@@ -94,7 +206,7 @@ Both services should be running before accessing the project.
 
 ---
 
-## 3. Create the `employees` Database
+## 7. Create the `employees` Database
 
 Open your browser and navigate to:
 
@@ -110,7 +222,7 @@ employees
 
 ---
 
-## 4. Download the Sample Database
+## 8. Download the Sample Database
 
 Go to the following GitHub repository:
 
@@ -136,7 +248,7 @@ The folder contains the SQL file required to import the Employees Database.
 
 ---
 
-## 5. Import the Employees Database
+## 9. Import the Employees Database
 
 Open **Windows Command Prompt**:
 
@@ -164,7 +276,7 @@ If the command finishes without displaying any errors, the database import shoul
 
 ---
 
-## 6. Verify the Database
+## 10. Verify the Database
 
 Go back to:
 
@@ -226,6 +338,63 @@ Replace `Data_Navigator` with the actual name of your project folder if it is di
 The project should now load and display the employee data with pagination functionality.
 
 ---
+
+
+# 📁 Project Architecture
+
+A typical structure includes:
+
+```text
+Data_Navigator/
+│
+|-- app/
+|      |-- Config/
+|      |         |-- Routes.php
+|      |-- Controllers/
+|      |              |-- DefaultDataController.php
+|      |              |-- HomeController.php
+|      |-- Database/
+|      |      |-- DatabaseConnection.php
+|      |-- Filters/
+|      |-- Helpers/
+|      |      |-- testInput.php
+|      |-- Libraries/
+|      |-- Models/
+|      |      |-- DefaultQuery.php
+|      |      |-- Pagination.php
+|      |      |-- SearchActive.php
+|      |-- Views/
+|      |      |-- index.html
+|      |-- Language/
+|-- public/
+|      |-- css/
+|      |      |-- style.css
+|      |-- images/
+|      |      |-- search_btn.png
+|      |      |-- search.png
+|      |-- js/
+|      |      |-- closeFilter.js
+|      |      |-- getData.js
+|      |      |-- resetData.js
+|      |      |-- script.js
+|      |      |-- searchData.js
+|      |      |-- showSearchDiv.js
+|      |-- .htaccess
+|      |-- index.php
+|-- src/
+|-- vendor/
+|-- writable/
+|-- composer.json
+|-- composer.lock
+|-- .gitignore
+|-- readme.md
+|-- LICENSE
+```
+
+The exact directory structure may vary depending on the current version of the repository.
+
+---
+
 
 # ⚙️ How It Works
 
@@ -296,6 +465,7 @@ The project demonstrates the following functionality:
 * 📊 Working with large datasets
 * 🖥️ Running PHP applications using XAMPP
 * 🔧 Git version control
+* 🐘 Custom PHP MVC Framework
 
 ---
 

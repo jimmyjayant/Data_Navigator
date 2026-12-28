@@ -15,7 +15,7 @@ class DefaultDataController
         $id = $args['id'];
 
         ob_start();
-        require_once(dirname(__DIR__) . "/Models/pagination.php");
+        require_once(dirname(__DIR__) . "/Models/Pagination.php");
         $content = ob_get_clean();
         
         $stream = Utils::streamFor($content);
