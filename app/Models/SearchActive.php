@@ -378,7 +378,7 @@ if(isset($_GET['SearchData']) && $_GET['SearchData'] != "")
 
         /* This is the main part of pagination feature in website. It shows data in form of pages on a single webpage. The first page contains a table having 10 rows from record 1 to 10. And second page contains records from 11 to 20. */
         /* Get page parameter from URL query if it exists and not null, otherwise 1 and assign it to page variable */
-        $page = $_GET['page'] ?? 1;
+        $page = $id ?? 1;
         // Sanitize the page variable using testInput() function
         $page = testInput($page);
         // Serial Number, is 1 for page 1, 11 for page 2 and so on. $i is the serial number here

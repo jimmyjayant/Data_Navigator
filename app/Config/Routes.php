@@ -14,7 +14,7 @@ use HttpSoft\Emitter\SapiEmitter;
 
 // Controllers
 use App\Controllers\HomeController;
-
+use App\Controllers\DefaultDataController;
 
 
 
@@ -32,6 +32,9 @@ $router = new Router;
 
 // Homepage
 $router->get("/", [HomeController::class, "index"]);
+
+// Get Data API Endpoint
+$router->get("/api/salaries/{id:number}", [DefaultDataController::class, "index"]);
 
 $response = $router->dispatch($request);
 

@@ -44,8 +44,7 @@ export function getData(isSearchActive = 0, pageNumber = 1, SearchData = "")
 
     // Data is sent to pagination.php script via GET method through AJAX 
     xhttp.open("GET", 
-    "./pagination.php?isSearchActive=" + isSearchActive + 
-    "&page=" + pageNumber + 
+    "/api/salaries/" + pageNumber + "?isSearchActive=" + isSearchActive +  
     "&SearchData=" + SearchData, 
     true);
     xhttp.send();
